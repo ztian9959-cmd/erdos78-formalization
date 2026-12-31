@@ -3,7 +3,10 @@ title: "Erdős Problem 78 — Lean 4 Formalizations of the Cohen (2015) and Li (
 message: "If you use or reference these Lean 4 formalizations, please cite this repository."
 type: software
 authors:
-  - alias: "ztian9959-cmd"
+  - family-names: "Zhang"
+    given-names: "Tian"
+    alias: "ztian9959-cmd"
+    orcid: "https://orcid.org/0009-0005-5923-5052"
     email: "239271991+ztian9959-cmd@users.noreply.github.com"
 repository-code: "https://github.com/ztian9959-cmd/erdos78-formalization"
 license: Apache-2.0

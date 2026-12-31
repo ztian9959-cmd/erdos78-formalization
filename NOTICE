@@ -1,5 +1,5 @@
 Erdos Problem 78 — Formalization of the Cohen and Li Variants
-Lean 4 formalization maintained by ztian9959-cmd.
+Lean 4 formalization maintained by Tian Zhang (ztian9959-cmd, ORCID: https://orcid.org/0009-0005-5923-5052).
 
 Upstream problem statements are taken from google-deepmind/formal-conjectures
 (commit 384a0d0e79b08027ae992a3feda8fa75c794806a, Apache License 2.0):

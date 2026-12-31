@@ -13,10 +13,10 @@ project:
     three standard Lean axioms (propext, Classical.choice, Quot.sound). The
     main open conjecture Erdos78.erdos_78 (c log n) remains open.
   authors:
-    - "ztian9959-cmd"
+    - "Tian Zhang (ztian9959-cmd, ORCID: 0009-0005-5923-5052)"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "ztian9959-cmd <239271991+ztian9959-cmd@users.noreply.github.com>"
+    - "Tian Zhang (ztian9959-cmd) <239271991+ztian9959-cmd@users.noreply.github.com>"
 
 classification:
   arxiv:
@@ -94,7 +94,7 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers:
-    - "ztian9959-cmd"
+    - "Tian Zhang (ztian9959-cmd)"
   notes: >-
     All three target statements in Challenge.lean are definitionally identical
     to FormalConjectures/ErdosProblems/78.lean (commit

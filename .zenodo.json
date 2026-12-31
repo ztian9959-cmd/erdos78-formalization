@@ -4,7 +4,8 @@
   "description": "Machine-checked Lean 4.36.0 formalizations of three solved explicit Ramsey graph variants of Erdős Problem 78 aligned with google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/78.lean): Cohen (2015) explicit 2^((log log n)^C) Ramsey graphs, and Li (2023) weakly explicit and strongly explicit (log n)^C Ramsey graphs. Verified via Palomar Comparator across three independent kernels (Lean kernel, nanoda_bin, con-ron) using only propext, Classical.choice, and Quot.sound. The main open conjecture Erdos78.erdos_78 (c log n) remains open.",
   "creators": [
     {
-      "name": "ztian9959-cmd"
+      "name": "Zhang, Tian",
+      "orcid": "0009-0005-5923-5052"
     }
   ],
   "license": "apache-2.0",
