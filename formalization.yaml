@@ -13,7 +13,8 @@ project:
     three standard Lean axioms (propext, Classical.choice, Quot.sound). The
     main open conjecture Erdos78.erdos_78 (c log n) remains open.
   authors:
-    - "Tian Zhang (ztian9959-cmd, ORCID: 0009-0005-5923-5052)"
+    - name: "Tian Zhang (ztian9959-cmd)"
+      orcid: "0009-0005-5923-5052"
   license: "Apache-2.0"
   responsible_maintainers:
     - "Tian Zhang (ztian9959-cmd) <239271991+ztian9959-cmd@users.noreply.github.com>"
