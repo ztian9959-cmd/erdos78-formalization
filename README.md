@@ -1,36 +1,41 @@
-# Erdős Problem 78 — Lean 4 Formalization (Cohen & Li Variants)
+# Erdős Problem 78 · three Lean formalizations
 
-Machine-checked **Lean 4.36.0** formalizations of all three solved explicit Ramsey graph
-variants of Erdős Problem 78 against `google-deepmind/formal-conjectures` commit
-`384a0d0e79b08027ae992a3feda8fa75c794806a`, packaged for **Palomar Registry** verification:
+This repository proves the Cohen (2015) and two Li (2023) explicit Ramsey graph variants of Erdős Problem 78 in Lean 4.36.0. The original conjecture asking for a logarithmic bound ($c \log n$) remains open.
 
-| Variant | `Challenge.lean` / `Solution.lean` Declaration | Upstream Target (`FormalConjectures/ErdosProblems/78.lean`) | Axioms |
+[Mathematical guide](docs/blueprint.md) · [Challenge](Challenge.lean) · [Solution](Solution.lean) · [Pinned upstream statement](https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/78.lean)
+
+| Declaration in `Erdos78Formalization` | Forbidden homogeneous size | Size input | Proof |
 | :--- | :--- | :--- | :--- |
-| **Cohen (2015)** | `Erdos78Formalization.cohen` | `Erdos78.erdos_78.variants.cohen` | `propext`, `Classical.choice`, `Quot.sound` |
-| **Li Weakly Explicit (2023)** | `Erdos78Formalization.li` | `Erdos78.erdos_78.variants.li` | `propext`, `Classical.choice`, `Quot.sound` |
-| **Li Strongly Explicit (2023)** | `Erdos78Formalization.li_strongly_explicit` | `Erdos78.erdos_78.variants.li_strongly_explicit` | `propext`, `Classical.choice`, `Quot.sound` |
+| `cohen` | $\lceil 2^{(\log\log n)^C}\rceil$ | Unary | [cohenProof](Cohen/VerifyUpstream.lean) |
+| `li_strongly_explicit` | $\lceil(\log n)^C\rceil$ | Binary | [strongProof](Li/Complete.lean) |
+| `li` | $\lceil(\log n)^C\rceil$ | Unary | [ordinaryProof](Li/Complete.lean) |
 
-> **Scope note:** All three results are polylogarithmic / super-polylogarithmic explicit Ramsey graph constructions (`[Co15]`, `[Li23b]`). The main open conjecture `Erdos78.erdos_78` ($c \log n$) remains open.
+Each theorem supplies a positive constant $C$ and a polynomial-time adjacency query, holding for all sufficiently large $n$, with only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-## Repository Structure
+## Build and verify
 
-- `Challenge.lean` — Minimal trusted statement surface (aligned definitionally with `FormalConjectures/ErdosProblems/78.lean`).
-- `Solution.lean` — Proved counterparts discharging all three theorems via `VerifyUpstream` (`Audit78.cohenProof`) and `Li.Complete` (`Audit78.ordinaryProof`, `Audit78.strongProof`).
-- `comparator.json` & `formalization.yaml` — Palomar Registry Comparator configuration and v0.4 metadata.
-- `Cohen/` — 207 audited Lean modules + `VerifyUpstream.lean` for the Cohen (2015) construction.
-- `Li/` — 12 reductions (`Li/OMAReductions/`) + 21 leaf modules (`Li/LiLeaves/`, all ≤ 10,000 lines) + `Li/Complete.lean` for both Li (2023) constructions.
-- `Overlap/` — Follow-up robustness / overlap obstruction lemmas (`Overlap78`).
-
-## Verification
+With `elan` installed, run from the repository root (toolchain and upstream `formal-conjectures` revision are pinned in [lean-toolchain](lean-toolchain) and [lakefile.toml](lakefile.toml)):
 
 ```bash
-# 1. Palomar source compliance check (module headers, UTF-8, ≤ 10,000 lines/file)
+# 1. Palomar source check (module headers, UTF-8, ≤ 10,000 lines/file)
 python3 scripts/check-lean-sources.py
 
-# 2. Standard Lake build (fetches Mathlib cache and builds Challenge & Solution)
+# 2. Build Challenge and Solution
 lake exe cache get
-lake build
+lake build Challenge Solution
 
 # 3. Full Palomar multi-kernel Comparator check (Lean kernel + nanoda_bin + con-ron)
 ./scripts/verify-comparator.sh
 ```
+
+To inspect axioms directly in a separate Lean file (import `Solution` separately from `Challenge` since both declare the same names):
+
+```lean
+import Solution
+
+#print axioms Erdos78Formalization.cohen
+#print axioms Erdos78Formalization.li_strongly_explicit
+#print axioms Erdos78Formalization.li
+```
+
+The optional [Overlap](Overlap/) modules and [concrete Cohen bounds](Cohen/Proofs/Mod2y140_Concrete.lean) are outside the default build.

@@ -10,9 +10,8 @@ public import Mod2y136_FinishPrep
 /-!
 # Upstream Statement Alignment for `Erdos78.erdos_78.variants.cohen`
 
-Verifies definitional equality (`type_of%`) between the audited 207-module Cohen
-formalization and the exact upstream declaration in `FormalConjectures/ErdosProblems/78.lean`
-(commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`).
+Checks the Cohen proof against the declaration in
+`FormalConjectures/ErdosProblems/78.lean` at the revision pinned by Lake.
 -/
 
 open Erdos78CZ16 Filter Real ComplexityTheory
