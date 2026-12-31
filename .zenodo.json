@@ -1,0 +1,37 @@
+{
+  "title": "Erdős Problem 78 — Lean 4 Formalizations of the Cohen (2015) and Li (2023) Variants",
+  "upload_type": "software",
+  "description": "Machine-checked Lean 4.36.0 formalizations of three solved explicit Ramsey graph variants of Erdős Problem 78 aligned with google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/78.lean): Cohen (2015) explicit 2^((log log n)^C) Ramsey graphs, and Li (2023) weakly explicit and strongly explicit (log n)^C Ramsey graphs. Verified via Palomar Comparator across three independent kernels (Lean kernel, nanoda_bin, con-ron) using only propext, Classical.choice, and Quot.sound. The main open conjecture Erdos78.erdos_78 (c log n) remains open.",
+  "creators": [
+    {
+      "name": "ztian9959-cmd"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Ramsey graphs",
+    "Erdős Problem 78",
+    "two-source extractors",
+    "Formal Conjectures",
+    "Palomar Registry"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/1506.04428",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2303.06802",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/78.lean",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}
