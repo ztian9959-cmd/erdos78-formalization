@@ -1,4 +1,9 @@
-import Mod2y59_Bits
+module
+
+public import Mod2y59_Bits
+
+@[expose] public section
+
 /-! Append the current table index to the low extractor bits without changing the table. -/
 namespace Erdos78CZ16
 
@@ -53,3 +58,5 @@ theorem prepare60_spec {M W : ℕ} (hW : Nat.clog 2 M ≤ W) (r : Fin M)
 #print axioms prepare60_spec
 end Erdos78CZ16
 
+
+end

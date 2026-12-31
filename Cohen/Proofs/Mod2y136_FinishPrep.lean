@@ -1,5 +1,10 @@
-import Mod2y129_Bridge
-import Mod2y134_GUVRun
+module
+
+public import Mod2y129_Bridge
+public import Mod2y134_GUVRun
+
+@[expose] public section
+
 /-! Restore the readout interface after GUV evaluation, without disturbing the table. -/
 namespace Erdos78CZ16
 open Polynomial BitstringEncoding
@@ -224,3 +229,5 @@ theorem clock136 {R : ℕ} {init : RAMProg} (hr : 242 ≤ R)
 #print axioms prepare136
 #print axioms cohen136
 end Erdos78CZ16
+
+end

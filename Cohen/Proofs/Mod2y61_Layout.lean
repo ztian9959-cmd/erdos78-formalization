@@ -1,5 +1,10 @@
-import Mod2y60_Prepare
-import AG_RAMBinField
+module
+
+public import Mod2y60_Prepare
+public import AG_RAMBinField
+
+@[expose] public section
+
 /-! Little-endian views of explicit field encodings. -/
 namespace Erdos78CZ16
 
@@ -58,3 +63,5 @@ theorem input61 (k r : ℕ) (x : Fin (2^(2*3^(k+r)))) (m : List Bool) (a : ℕ)
 #print axioms split61
 #print axioms input61
 end Erdos78CZ16
+
+end

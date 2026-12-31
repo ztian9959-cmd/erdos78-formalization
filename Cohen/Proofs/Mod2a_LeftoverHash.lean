@@ -1,4 +1,9 @@
-import Mod1_ProbBonferroni
+module
+
+public import Mod1_ProbBonferroni
+
+@[expose] public section
+
 
 /-!
 # Module 2a: Leftover Hash Lemma (LHL), Strong Seeded Extractors, and Min-Entropy Chain Rule
@@ -251,3 +256,5 @@ lemma isStrongSeededExt_of_universal (h : Seed → α → β) (k ε : ℝ)
 end LeftoverHash
 
 end Erdos78CZ16
+
+end

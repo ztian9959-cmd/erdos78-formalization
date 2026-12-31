@@ -1,4 +1,9 @@
-import Mod2y10_Branches
+module
+
+public import Mod2y10_Branches
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 variable {X Y P S Q : Type} [Fintype X] [Fintype Y] [Fintype P] [Fintype S] [Fintype Q]
@@ -115,3 +120,5 @@ theorem advice_rect {I R D : Type} (f : I → Y → Y) (pub : Y → P)
     (fun v y i => label (v.2 i) (f i y))
 
 end Erdos78CZ16
+
+end

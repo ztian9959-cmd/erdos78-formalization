@@ -1,4 +1,9 @@
-import Mod2y22_AffineCost
+module
+
+public import Mod2y22_AffineCost
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -60,3 +65,5 @@ theorem point_affine {U F : Type} [Fintype U] [DecidableEq U]
     (fun r b => (affinePartClause_card i width N hN hw hle r b).le) horder lo hi'
 
 end Erdos78CZ16
+
+end

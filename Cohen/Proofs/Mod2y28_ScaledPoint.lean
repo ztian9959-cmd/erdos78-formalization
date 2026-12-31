@@ -1,4 +1,9 @@
-import Mod2y27_OuterScale
+module
+
+public import Mod2y27_OuterScale
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -63,3 +68,5 @@ theorem scaled_point_affine {U F : Type} [Fintype U] [DecidableEq U]
   · rw [htn,hiL]; exact outer_tribes a ha
 
 end Erdos78CZ16
+
+end

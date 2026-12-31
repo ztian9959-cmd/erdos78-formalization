@@ -1,4 +1,9 @@
-import Mod4d_RAM_Depth3Eval
+module
+
+public import Mod4d_RAM_Depth3Eval
+
+@[expose] public section
+
 
 /-!
 # Module 4e: Full 3-Layer `InRAM` Depth-3 Resilient Function Evaluator (`progDepth3Full`)
@@ -578,3 +583,5 @@ theorem progDepth3Full_spec (d c f p w : ℕ) (i : List Bool) (rs : List ℕ) (m
 end FullDepth3RAM
 
 end Erdos78CZ16
+
+end

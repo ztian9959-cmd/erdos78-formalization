@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
+
 
 /-!
 # Module 1: Finite Probability, Min-Entropy, TVD, t-wise Independence, and Bonferroni Inequalities
@@ -473,3 +478,5 @@ theorem bonferroni_upper {α ι : Type*} [Fintype α] [DecidableEq ι]
   exact bonferroni_pointwise_upper r (s.filter (fun i => E i x)).card hodd
 
 end Erdos78CZ16
+
+end

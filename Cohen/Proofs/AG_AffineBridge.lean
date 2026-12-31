@@ -1,5 +1,10 @@
-import AG_OuterSampler
-import Mod3e_Depth3Numeric
+module
+
+public import AG_OuterSampler
+public import Mod3e_Depth3Numeric
+
+@[expose] public section
+
 
 /-!
 # AG_AffineBridge: Purely Numeric End-to-End Bridge from Row-Tagged Strong Extractor to CZ16 Depth-3 Disperser
@@ -358,3 +363,5 @@ theorem cz16_affinePart_tagged_disperser
 end AffinePartNumeric
 
 end Erdos78CZ16
+
+end

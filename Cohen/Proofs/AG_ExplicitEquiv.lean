@@ -1,4 +1,9 @@
-import Mod2y2_BinFieldDesign
+module
+
+public import Mod2y2_BinFieldDesign
+
+@[expose] public section
+
 
 /-!
 # AG_ExplicitEquiv: 100% Explicit Bit-Slicing Bijections (Zero `Fintype.equivOfCardEq`)
@@ -202,3 +207,5 @@ noncomputable def explicitBinFieldSeedEquiv (k : ℕ) :
           (Equiv.prodCongr (natToBinFieldEquiv k) (natToBinFieldEquiv k)))))
 
 end Erdos78CZ16
+
+end

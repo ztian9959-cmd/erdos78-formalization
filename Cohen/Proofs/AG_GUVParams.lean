@@ -1,4 +1,9 @@
-import AG_GUVConcrete
+module
+
+public import AG_GUVConcrete
+
+@[expose] public section
+
 
 /-!
 # AG_GUVParams: Explicit Parameter Selector & Single-Term `1 / 2^e_δ` Binary Outer Extractor
@@ -298,3 +303,5 @@ theorem guvTargetExt_strongExt (n_min W_out e_δ : ℕ) (hsl : guvSlackCond n_mi
 end TargetParameters
 
 end Erdos78CZ16
+
+end

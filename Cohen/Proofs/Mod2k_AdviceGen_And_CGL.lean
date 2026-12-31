@@ -1,4 +1,9 @@
-import Mod2i_ConcreteTnmExt
+module
+
+public import Mod2i_ConcreteTnmExt
+
+@[expose] public section
+
 
 /-!
 # Module 2k: CGL16 Advice Generator & Distinct-Advice Correlation Breaking Bridge
@@ -83,3 +88,5 @@ theorem flipFlop_all_rounds_error (a : ℕ) (η : ℕ → ℝ) (step_err : ℝ)
 end RSAdviceGenerator
 
 end Erdos78CZ16
+
+end

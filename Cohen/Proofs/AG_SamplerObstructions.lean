@@ -1,4 +1,9 @@
-import AG_AffineBridge
+module
+
+public import AG_AffineBridge
+
+@[expose] public section
+
 
 /-!
 # AG_SamplerObstructions: Universal Obstructions for Outer Samplers in Erdős 78
@@ -925,3 +930,5 @@ theorem sampler_small_bad_conflict {M bad b_Y K_card : ℕ}
 end SmallBadSamplerObstruction
 
 end Erdos78CZ16
+
+end

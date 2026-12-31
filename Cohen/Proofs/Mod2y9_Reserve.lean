@@ -1,6 +1,11 @@
-import Mod2y8_BitBounds
-import Mod2m_ConcreteFlipFlop
-import Mod2i_ConcreteTnmExt
+module
+
+public import Mod2y8_BitBounds
+public import Mod2m_ConcreteFlipFlop
+public import Mod2i_ConcreteTnmExt
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -76,3 +81,5 @@ theorem advice_field_bound {F : Type} [Field F] [Fintype F] [DecidableEq F]
   linarith
 
 end Erdos78CZ16
+
+end

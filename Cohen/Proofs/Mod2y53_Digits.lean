@@ -1,4 +1,9 @@
-import Mod2y52_Depth
+module
+
+public import Mod2y52_Depth
+
+@[expose] public section
+
 /-! Numeric enumeration of all coefficient vectors, independent of the indexing equivalence. -/
 namespace Erdos78CZ16
 
@@ -87,3 +92,5 @@ theorem table53 (p d w : ℕ) [Fact p.Prime] (z : Fin (w*p) → Bool) (m : List 
 #print axioms covers53
 #print axioms index53
 end Erdos78CZ16
+
+end

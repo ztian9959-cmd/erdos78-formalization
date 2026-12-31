@@ -1,5 +1,10 @@
-import AG_RAMBridge
-import AG_ExplicitColor
+module
+
+public import AG_RAMBridge
+public import AG_ExplicitColor
+
+@[expose] public section
+
 
 /-!
 # AG_RAMDecode: Verified `evalRAMB` Arithmetic & Input-Decoding Primitives
@@ -513,3 +518,5 @@ theorem progDecodeDelimitLen_spec (R B r_pos r_len r_bit r_two r_one : ℕ)
 end InputDecoding
 
 end Erdos78CZ16
+
+end

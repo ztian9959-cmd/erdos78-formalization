@@ -1,4 +1,9 @@
-import AG_RAMBinField3
+module
+
+public import AG_RAMBinField3
+
+@[expose] public section
+
 
 /-!
 # AG_RAMInput: Bounded Delimited-Nat Decoding & Scale Parameter Bounds
@@ -833,3 +838,5 @@ theorem scale_params_lt_N {N : ℕ} (hm : 68 ≤ scaleM N) :
 end ScaleParamBounds
 
 end Erdos78CZ16
+
+end

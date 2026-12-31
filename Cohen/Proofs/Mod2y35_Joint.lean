@@ -1,4 +1,9 @@
-import Mod2y34_Step
+module
+
+public import Mod2y34_Step
+
+@[expose] public section
+
 namespace Erdos78CZ16
 
 theorem history_room (n a r j : ℕ) (hn : 2^33 ≤ n) (ha : a ≤ n^32)
@@ -131,3 +136,5 @@ theorem joint_final_cost (n j : ℕ) (p finish advice : ℝ)
   linarith only [aux (p-3-2*j) (by linarith),aux p (by linarith [(Nat.cast_nonneg (α := ℝ) j)]),hf,ha]
 
 end Erdos78CZ16
+
+end

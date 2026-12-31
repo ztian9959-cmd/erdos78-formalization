@@ -1,4 +1,9 @@
-import Mod2o_MultiBlockExt
+module
+
+public import Mod2o_MultiBlockExt
+
+@[expose] public section
+
 
 /-!
 # Module 2p: Explicit Polynomial `2ℓ`-Wise Independent Averaging Sampler (Bellare–Rompel)
@@ -260,7 +265,7 @@ theorem iid_even_moment_bound {t ℓ : ℕ} {α : Type*} [Fintype α] [Nonempty 
       calc
         ∏ r : Fin (2 * ℓ), g (z (τ r)) ≤ |∏ r : Fin (2 * ℓ), g (z (τ r))| := le_abs_self _
         _ = ∏ r : Fin (2 * ℓ), |g (z (τ r))| := Finset.abs_prod _ _
-        _ ≤ ∏ _r : Fin (2 * ℓ), (1 : ℝ) := Finset.prod_le_prod (fun _ _ => abs_nonneg _) (fun r _ => hbound _)
+        _ ≤ ∏ _r : Fin (2 * ℓ), (1 : ℝ) := by gcongr with r _; exact hbound _
         _ = 1 := by simp
     calc
       (FinDist.univUniform (α := Fin t → α)).expect (fun z => ∏ r : Fin (2 * ℓ), g (z (τ r)))
@@ -346,3 +351,5 @@ theorem iid_even_moment_bound {t ℓ : ℕ} {α : Type*} [Fintype α] [Nonempty 
 end IIDMomentBound
 
 end Erdos78CZ16
+
+end

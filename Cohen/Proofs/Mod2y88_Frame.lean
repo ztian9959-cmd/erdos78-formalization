@@ -1,4 +1,9 @@
-import Mod2y87_Call
+module
+
+public import Mod2y87_Call
+
+@[expose] public section
+
 /-! Persistent register and memory facts across row calls. -/
 namespace Erdos78CZ16
 
@@ -44,3 +49,5 @@ theorem run88 {k w o : ℕ} {s : Fin (2^seedWidth (2*3^k))} {x : Fin (2^w)} {z :
 #print axioms run88
 end Erdos78CZ16
 
+
+end

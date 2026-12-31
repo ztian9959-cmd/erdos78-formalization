@@ -1,4 +1,9 @@
-import Mod2l_GUV_BlockExt
+module
+
+public import Mod2l_GUV_BlockExt
+
+@[expose] public section
+
 
 /-!
 # Module 2m: Concrete Polynomial-Hash Strong Extractor & Flip-Flop `t`-Non-Malleable Extractor
@@ -122,3 +127,5 @@ theorem markov_bad_seed_density_le {Seed : Type*} [Fintype Seed] [Nonempty Seed]
 end GoodSeedMarkovBridge
 
 end Erdos78CZ16
+
+end

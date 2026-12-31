@@ -1,4 +1,9 @@
-import Mod2h_PV_Condenser
+module
+
+public import Mod2h_PV_Condenser
+
+@[expose] public section
+
 
 /-!
 # Module 2i: PV Condenser Good-`y` Bridge, Sampler Bridge & CZ16 Depth-3 Master Disperser
@@ -225,3 +230,5 @@ theorem cz16_depth3_rectangle_disperser {α β Seed₂ : Type*}
 end CZ16Depth3Master
 
 end Erdos78CZ16
+
+end

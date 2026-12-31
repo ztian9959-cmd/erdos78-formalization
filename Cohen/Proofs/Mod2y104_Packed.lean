@@ -1,4 +1,9 @@
-import Mod2y102_Setup
+module
+
+public import Mod2y102_Setup
+
+@[expose] public section
+
 /-! Setup and row execution from a compact seed and two consecutive input blocks. -/
 namespace Erdos78CZ16
 open Polynomial
@@ -27,3 +32,5 @@ theorem packed104_spec (R B a X : ℕ) (s : List ℕ) (inp m : List Bool)
 
 #print axioms packed104_spec
 end Erdos78CZ16
+
+end

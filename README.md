@@ -1,32 +1,36 @@
 # Erdős Problem 78 — Lean 4 Formalization (Cohen & Li Variants)
 
-Machine-checked Lean 4.33.1 formalizations of three solved variants of Erdős Problem 78
-against `google-deepmind/formal-conjectures` commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`:
+Machine-checked **Lean 4.36.0** formalizations of all three solved explicit Ramsey graph
+variants of Erdős Problem 78 against `google-deepmind/formal-conjectures` commit
+`384a0d0e79b08027ae992a3feda8fa75c794806a`, packaged for **Palomar Registry** verification:
 
-| Variant | Upstream Target (`FormalConjectures/ErdosProblems/78.lean`) | Entrypoint | Axioms |
+| Variant | `Challenge.lean` / `Solution.lean` Declaration | Upstream Target (`FormalConjectures/ErdosProblems/78.lean`) | Axioms |
 | :--- | :--- | :--- | :--- |
-| **Cohen (2015)** | `Erdos78.erdos_78.variants.cohen` | `Cohen/VerifyUpstream.lean` (`Audit78.cohenProof`) + `Cohen/Proofs/Mod2y137_Cohen.lean` | `propext`, `Classical.choice`, `Quot.sound` |
-| **Li Strongly Explicit (2023)** | `Erdos78.erdos_78.variants.li_strongly_explicit` | `Li/Complete.lean` (`Audit78.strongProof`) | `propext`, `Classical.choice`, `Quot.sound` |
-| **Li Weakly Explicit (2023)** | `Erdos78.erdos_78.variants.li` | `Li/Complete.lean` (`Audit78.ordinaryProof`) | `propext`, `Classical.choice`, `Quot.sound` |
+| **Cohen (2015)** | `Erdos78Formalization.cohen` | `Erdos78.erdos_78.variants.cohen` | `propext`, `Classical.choice`, `Quot.sound` |
+| **Li Weakly Explicit (2023)** | `Erdos78Formalization.li` | `Erdos78.erdos_78.variants.li` | `propext`, `Classical.choice`, `Quot.sound` |
+| **Li Strongly Explicit (2023)** | `Erdos78Formalization.li_strongly_explicit` | `Erdos78.erdos_78.variants.li_strongly_explicit` | `propext`, `Classical.choice`, `Quot.sound` |
 
 > **Scope note:** All three results are polylogarithmic / super-polylogarithmic explicit Ramsey graph constructions (`[Co15]`, `[Li23b]`). The main open conjecture `Erdos78.erdos_78` ($c \log n$) remains open.
 
 ## Repository Structure
 
-- `Cohen/` — 207 audited Lean modules for the Cohen variant (including concrete exponent `140` in `Mod2y140_Concrete.lean` and bounded RAM clock bound in `Mod2y139_FuelBound.lean`), plus `VerifyUpstream.lean` proving `type_of% @Erdos78.erdos_78.variants.cohen`.
-- `Li/` — 12 reductions + 18 leaf proofs closing both `li_strongly_explicit` and `li` via `Complete.lean` (with deterministic `maxHeartbeats 800000` on `Leaf07`), plus `replay_li.py` for clean from-source rebuild.
-- `Overlap/` — Follow-up robustness / overlap obstruction lemmas (`Overlap78`) built on top of the verified Li assembly.
+- `Challenge.lean` — Minimal trusted statement surface (aligned definitionally with `FormalConjectures/ErdosProblems/78.lean`).
+- `Solution.lean` — Proved counterparts discharging all three theorems via `VerifyUpstream` (`Audit78.cohenProof`) and `Li.Complete` (`Audit78.ordinaryProof`, `Audit78.strongProof`).
+- `comparator.json` & `formalization.yaml` — Palomar Registry Comparator configuration and v0.4 metadata.
+- `Cohen/` — 207 audited Lean modules + `VerifyUpstream.lean` for the Cohen (2015) construction.
+- `Li/` — 12 reductions (`Li/OMAReductions/`) + 21 leaf modules (`Li/LiLeaves/`, all ≤ 10,000 lines) + `Li/Complete.lean` for both Li (2023) constructions.
+- `Overlap/` — Follow-up robustness / overlap obstruction lemmas (`Overlap78`).
 
 ## Verification
 
 ```bash
-# Fast structural & integrity check (LF line endings, file counts, no sorry)
-python3 verify.py
+# 1. Palomar source compliance check (module headers, UTF-8, ≤ 10,000 lines/file)
+python3 scripts/check-lean-sources.py
 
-# Full Li replay against a built formal-conjectures checkout (Lean 4.33.1)
-cd Li && python3 replay_li.py /path/to/formal-conjectures
-
-# Full Cohen build via Lake
+# 2. Standard Lake build (fetches Mathlib cache and builds Challenge & Solution)
 lake exe cache get
 lake build
+
+# 3. Full Palomar multi-kernel Comparator check (Lean kernel + nanoda_bin + con-ron)
+./scripts/verify-comparator.sh
 ```

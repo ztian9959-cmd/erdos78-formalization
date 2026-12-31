@@ -1,5 +1,10 @@
-import AG_NonPow2Seed
-import Mod2o_MultiBlockExt
+module
+
+public import AG_NonPow2Seed
+public import Mod2o_MultiBlockExt
+
+@[expose] public section
+
 
 /-!
 # AG_GUVBridge: First Missing Lemmas in the `Mod2h`/`Mod2n`/`Mod2l`/`Mod2o` Outer-`Ext` Chain
@@ -499,3 +504,5 @@ theorem split_block_seed_reuse_tvd {W₁ W₂ S Z₁ Z₂ : Type*}
 end GUVGlueLemmas
 
 end Erdos78CZ16
+
+end

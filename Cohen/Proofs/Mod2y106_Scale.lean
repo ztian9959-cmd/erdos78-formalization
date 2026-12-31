@@ -1,4 +1,9 @@
-import Mod2y104_Packed
+module
+
+public import Mod2y104_Packed
+
+@[expose] public section
+
 /-! Concrete scale parameters for the actual encoded query. -/
 namespace Erdos78CZ16
 open BitstringEncoding
@@ -32,3 +37,5 @@ theorem scale106 (N : ℕ) (hm : 68 ≤ scaleM N) :
 
 #print axioms scale106
 end Erdos78CZ16
+
+end

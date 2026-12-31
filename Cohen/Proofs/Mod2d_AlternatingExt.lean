@@ -1,4 +1,9 @@
-import Mod2b_ChainRule_Hash
+module
+
+public import Mod2b_ChainRule_Hash
+
+@[expose] public section
+
 
 /-!
 # Module 2d: Conditional Strong Extraction & Alternating Extraction Engine
@@ -294,3 +299,5 @@ theorem alternating_ext_step
 end AlternatingExtraction
 
 end Erdos78CZ16
+
+end

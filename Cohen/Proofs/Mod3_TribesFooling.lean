@@ -1,4 +1,9 @@
-import Mod1_ProbBonferroni
+module
+
+public import Mod1_ProbBonferroni
+
+@[expose] public section
+
 
 /-!
 # Module 3 (Part 1 & 2): Bonferroni Fooling of Tribes & Monotone NOBF Sandwich
@@ -395,3 +400,5 @@ theorem nobf_monotone_sandwich (μ : FinDist (Fin M → Bool))
 end MonotoneNOBF
 
 end Erdos78CZ16
+
+end

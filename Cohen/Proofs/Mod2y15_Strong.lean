@@ -1,4 +1,9 @@
-import Mod2y14_PublicSeed
+module
+
+public import Mod2y14_PublicSeed
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -163,3 +168,5 @@ theorem point_public_bound {U F : Type} [Fintype U] [DecidableEq U]
   exact ⟨i,hcode hi'⟩
 
 end Erdos78CZ16
+
+end

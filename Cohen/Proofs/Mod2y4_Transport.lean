@@ -1,5 +1,10 @@
-import Mod2y3_TrevisanBinField
-import Mod2x_CGL_Security
+module
+
+public import Mod2y3_TrevisanBinField
+public import Mod2x_CGL_Security
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -71,3 +76,5 @@ theorem w1_seed_dominates_field (k kd : ℕ) :
     (Nat.le_mul_of_pos_right _ (by positivity))
 
 end Erdos78CZ16
+
+end

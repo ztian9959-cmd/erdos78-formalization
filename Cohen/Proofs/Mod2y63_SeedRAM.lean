@@ -1,4 +1,9 @@
-import Mod2y62_Seed
+module
+
+public import Mod2y62_Seed
+
+@[expose] public section
+
 /-! Direct seed serialization from register 14, without building the modulus. -/
 namespace Erdos78CZ16
 
@@ -41,3 +46,5 @@ theorem seedRAM63 (k b R B f a : ℕ) (i m : List Bool) (s : List ℕ)
 
 #print axioms seedRAM63
 end Erdos78CZ16
+
+end

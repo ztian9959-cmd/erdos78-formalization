@@ -1,4 +1,9 @@
-import Mod2y93_Init
+module
+
+public import Mod2y93_Init
+
+@[expose] public section
+
 /-! Initialize, traverse, and extract the final W buffer. -/
 namespace Erdos78CZ16
 
@@ -43,3 +48,5 @@ theorem core94_spec (k : ℕ) (hk : 46 ≤ k) {N : ℕ} (adv : Fin N → Bool)
 
 #print axioms core94_spec
 end Erdos78CZ16
+
+end

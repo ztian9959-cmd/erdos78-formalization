@@ -1,4 +1,9 @@
-import AG_RAMInput
+module
+
+public import AG_RAMInput
+
+@[expose] public section
+
 
 /-!
 # AG_RAMRow: Bit-Serialization Primitives & `explicitTrevisanBitExt` / `explicitRow` in `evalRAMB`
@@ -397,3 +402,5 @@ theorem progReadBits_spec (R B r_src r_val r_cnt r_a r_b r_one : ℕ)
 end BitMemConvert
 
 end Erdos78CZ16
+
+end

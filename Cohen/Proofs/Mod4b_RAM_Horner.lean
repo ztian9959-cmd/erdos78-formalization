@@ -1,4 +1,9 @@
-import Mod4a_RAM_Primitives
+module
+
+public import Mod4a_RAM_Primitives
+
+@[expose] public section
+
 
 /-!
 # Module 4b: Verified RAM Horner Polynomial Evaluation Matching `ZMod p` `evalCoeff`
@@ -270,3 +275,5 @@ theorem progHornerLoop_spec (R c f w off r p : â„•) (i : List Bool) (rs : List â
 end RAMHorner
 
 end Erdos78CZ16
+
+end

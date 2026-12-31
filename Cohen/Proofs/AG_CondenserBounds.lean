@@ -1,4 +1,9 @@
-import AG_PVSampleBridge
+module
+
+public import AG_PVSampleBridge
+
+@[expose] public section
+
 
 /-!
 # AG_CondenserBounds: Quantitative Necessary Conditions & Reachable Range for Round 17 (Decoupled `K_ext`)
@@ -222,3 +227,5 @@ theorem kwise_poly_half_entropy_bound {k W n_ext K_ext b : ℕ}
 end KWiseBitwidthConflict
 
 end Erdos78CZ16
+
+end

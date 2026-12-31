@@ -1,4 +1,9 @@
-import Mod2u_InteractiveFlipFlop
+module
+
+public import Mod2u_InteractiveFlipFlop
+
+@[expose] public section
+
 
 /-!
 # Module 2v: CGL16 Flip-Flop Primitive (`2laExt`), Multi-Block Seed-Reuse & `a`-Round Security
@@ -386,3 +391,5 @@ def cglFlipFlopIter {SrcX SrcY QState SeedS SeedR : Type*}
 end CGL16FlipFlop
 
 end Erdos78CZ16
+
+end

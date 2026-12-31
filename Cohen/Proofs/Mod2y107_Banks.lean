@@ -1,4 +1,9 @@
-import Mod2y105_Logs
+module
+
+public import Mod2y105_Logs
+
+@[expose] public section
+
 /-! Populate both design banks from the two field half-widths. -/
 namespace Erdos78CZ16
 
@@ -93,3 +98,5 @@ theorem banks107_spec {R B : ℕ} (a X : ℕ) (s : List ℕ) (i m : List Bool)
 
 #print axioms banks107_spec
 end Erdos78CZ16
+
+end

@@ -1,4 +1,9 @@
-import Mod2y35_Joint
+module
+
+public import Mod2y35_Joint
+
+@[expose] public section
+
 namespace Erdos78CZ16
 
 noncomputable def tau37 (n r : ℕ) := (2:ℝ)^(-((r*n:ℕ):ℝ))
@@ -179,3 +184,5 @@ theorem native_point_cost (i d : ℕ) (hi : 46 ≤ i+8)
   exact_mod_cast (show 2*(2*3^i) ≤ n^40 by omega)
 
 end Erdos78CZ16
+
+end

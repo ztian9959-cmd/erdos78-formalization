@@ -1,4 +1,9 @@
-import AG_RAMTrevisan2
+module
+
+public import AG_RAMTrevisan2
+
+@[expose] public section
+
 
 /-!
 # AG_RAMTrevisan3: Complete Verified `progTrevisanBitExt` (Covers `explicitW`, `explicitV`, `explicitQ`, `explicitG`)
@@ -668,3 +673,5 @@ theorem progTrevisanBitExt_spec
 end TrevisanBitExt
 
 end Erdos78CZ16
+
+end

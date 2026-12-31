@@ -1,4 +1,9 @@
-import AG_RAMBinField
+module
+
+public import AG_RAMBinField
+
+@[expose] public section
+
 
 /-!
 # AG_RAMBinField2: `BinField k` Copy, `MulX`, and General Multiplication in `evalRAMB`
@@ -1001,3 +1006,5 @@ theorem progBinFieldMul_spec
 end BinFieldMul
 
 end Erdos78CZ16
+
+end

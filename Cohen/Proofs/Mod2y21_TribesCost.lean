@@ -1,5 +1,10 @@
-import Mod2y20_PointDepth
-import Mod3e_Depth3Numeric
+module
+
+public import Mod2y20_PointDepth
+public import Mod3e_Depth3Numeric
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 open Finset
@@ -95,3 +100,5 @@ theorem shrunk_cost (C : Fin B → Finset (Fin M)) (G : Finset (Fin M))
     (hc.trans_le (disjoint_tribes_shrunk_zero_ge C G w 1 q hw1 hd hw ht hr))
 
 end Erdos78CZ16
+
+end

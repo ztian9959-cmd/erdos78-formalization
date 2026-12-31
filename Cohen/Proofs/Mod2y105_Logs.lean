@@ -1,4 +1,9 @@
-import Mod2y104_Packed
+module
+
+public import Mod2y104_Packed
+
+@[expose] public section
+
 /-! Compute both design parameters using the power already returned by the second logarithm. -/
 namespace Erdos78CZ16
 
@@ -80,3 +85,5 @@ theorem logs105_spec {R B : ℕ} (L : ℕ) (s : List ℕ) (i m : List Bool)
 
 #print axioms logs105_spec
 end Erdos78CZ16
+
+end

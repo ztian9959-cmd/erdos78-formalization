@@ -1,4 +1,9 @@
-import Mod2y42_Binary
+module
+
+public import Mod2y42_Binary
+
+@[expose] public section
+
 /-! Transfer the dyadic tribes estimates to RS partitions. -/
 namespace Erdos78CZ16
 
@@ -103,3 +108,5 @@ theorem rs_choose43 (p P b d : ℕ) (hp : 2^P ≤ p) (h : b*(d+1) < P*d) :
   exact Nat.pow_lt_pow_right (by decide) h
 
 end Erdos78CZ16
+
+end

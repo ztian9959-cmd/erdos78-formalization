@@ -1,4 +1,9 @@
-import Mod2y125_SmallGuard
+module
+
+public import Mod2y125_SmallGuard
+
+@[expose] public section
+
 /-! Decode the bounded left endpoint and the exact low-bit projection used by explicitAdjCore. -/
 namespace Erdos78CZ16
 open Computability BitstringEncoding Polynomial
@@ -14,7 +19,7 @@ private theorem cap126 (n : ℕ) : 2^Nat.clog 2 n ≤ 2*n+1 := by
     calc
       _ = 2 * 2^(Nat.clog 2 n).pred := by
         conv => lhs; rw [← Nat.succ_pred_eq_of_pos pos,pow_succ']
-      _ ≤ 2*n := Nat.mul_le_mul_left _ (Nat.pow_pred_clog_lt_self (by decide) h).le
+      _ ≤ 2*n := Nat.mul_le_mul_left _ (Nat.pow_pred_clog_lt_self 2 h).le
       _ ≤ _ := by omega
   · interval_cases n <;> simp
 
@@ -93,3 +98,5 @@ theorem vertices126_spec (R : ℕ) (xs : List Bool) (u v : ℕ) (s : List ℕ)
 
 #print axioms vertices126_spec
 end Erdos78CZ16
+
+end

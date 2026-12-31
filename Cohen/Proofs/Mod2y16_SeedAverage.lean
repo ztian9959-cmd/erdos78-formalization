@@ -1,4 +1,9 @@
-import Mod2y15_Strong
+module
+
+public import Mod2y15_Strong
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 variable {X Y A B : Type} [Fintype X] [Fintype Y] [Fintype A] [Fintype B]
@@ -83,3 +88,5 @@ theorem simultaneous_seed_density [Nonempty Y] {I : Type}
   exact le_of_not_gt fun he => hy (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hm y i hi he⟩)
 
 end Erdos78CZ16
+
+end

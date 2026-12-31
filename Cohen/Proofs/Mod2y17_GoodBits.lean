@@ -1,4 +1,9 @@
-import Mod2y16_SeedAverage
+module
+
+public import Mod2y16_SeedAverage
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -97,3 +102,5 @@ theorem distinct_rows [Nontrivial Y] (μ : FinDist X) (row : X → Y → Bool)
   exact h
 
 end Erdos78CZ16
+
+end

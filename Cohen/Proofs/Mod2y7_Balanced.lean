@@ -1,4 +1,9 @@
-import Mod2y6_SharedSeed
+module
+
+public import Mod2y6_SharedSeed
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -126,3 +131,5 @@ theorem w_shared_feasible (r d₁ d₂ : ℕ) (A B E X Y Y' g₁ g₂ C W : ℝ)
       (w_pair_iff _ _ _ _ _ _ _ _).mpr hw⟩
 
 end Erdos78CZ16
+
+end

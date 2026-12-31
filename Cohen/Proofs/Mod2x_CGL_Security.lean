@@ -1,4 +1,9 @@
-import Mod2x2_CGL_QStep
+module
+
+public import Mod2x2_CGL_QStep
+
+@[expose] public section
+
 
 /-!
 # Module 2x: Complete `a`-Round `t`-Non-Malleable Security of CGL16 Flip-Flop
@@ -126,38 +131,38 @@ private lemma nat_pow_le_factor (S1 QRest S2 R t a b c d : ℕ)
     _ = (S1 * QRest * S2 * R) ^ (10 * (t + 1)) := by
         rw [mul_pow, mul_pow, mul_pow]
 
-private abbrev TrueH1 (Hist SeedS1 SeedR : Type) (t : ℕ) :=
+abbrev TrueH1 (Hist SeedS1 SeedR : Type) (t : ℕ) :=
   (Hist × SeedS1) × (Fin t → SeedR)
-private abbrev TrueH2 (Hist SeedS1 SeedR : Type) (t : ℕ) :=
+abbrev TrueH2 (Hist SeedS1 SeedR : Type) (t : ℕ) :=
   (TrueH1 Hist SeedS1 SeedR t × SeedR) × (Fin t → SeedS1)
-private abbrev TrueH3 (Hist SeedS1 SeedS2 SeedR : Type) (t : ℕ) :=
+abbrev TrueH3 (Hist SeedS1 SeedS2 SeedR : Type) (t : ℕ) :=
   (TrueH2 Hist SeedS1 SeedR t × SeedS2) × (Fin t → SeedR)
-private abbrev TrueH4 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
+abbrev TrueH4 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
   (TrueH3 Hist SeedS1 SeedS2 SeedR t × SeedR) × ((Fin t → SeedS1 × QRest) × (Fin t → SeedS2))
-private abbrev TrueH5 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
+abbrev TrueH5 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
   TrueH4 Hist SeedS1 QRest SeedS2 SeedR t × (Fin t → SeedR)
-private abbrev TrueH6 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
+abbrev TrueH6 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
   (TrueH5 Hist SeedS1 QRest SeedS2 SeedR t × SeedS1) × (Fin t → SeedR)
-private abbrev TrueH7 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
+abbrev TrueH7 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
   (TrueH6 Hist SeedS1 QRest SeedS2 SeedR t × SeedR) × ((Fin t → SeedS1 × QRest) × (Fin t → SeedS1))
-private abbrev TrueH8 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
+abbrev TrueH8 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
   TrueH7 Hist SeedS1 QRest SeedS2 SeedR t × (Fin t → SeedR)
 
-private abbrev FalseH1 (Hist SeedS1 SeedR : Type) (t : ℕ) :=
+abbrev FalseH1 (Hist SeedS1 SeedR : Type) (t : ℕ) :=
   (Hist × SeedS1) × (Fin t → SeedR)
-private abbrev FalseH2 (Hist SeedS1 QRest SeedR : Type) (t : ℕ) :=
+abbrev FalseH2 (Hist SeedS1 QRest SeedR : Type) (t : ℕ) :=
   (FalseH1 Hist SeedS1 SeedR t × SeedR) × ((Fin t → SeedS1 × QRest) × (Fin t → SeedS1))
-private abbrev FalseH3 (Hist SeedS1 QRest SeedR : Type) (t : ℕ) :=
+abbrev FalseH3 (Hist SeedS1 QRest SeedR : Type) (t : ℕ) :=
   FalseH2 Hist SeedS1 QRest SeedR t × (Fin t → SeedR)
-private abbrev FalseH4 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
+abbrev FalseH4 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
   (FalseH3 Hist SeedS1 QRest SeedR t × (SeedS1 × (Fin t → SeedS2))) × ((Fin t → SeedR) × (Fin t → SeedR))
-private abbrev FalseH5 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
+abbrev FalseH5 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
   (FalseH4 Hist SeedS1 QRest SeedS2 SeedR t × SeedR) × (Fin t → SeedS1)
-private abbrev FalseH6 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
+abbrev FalseH6 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
   (FalseH5 Hist SeedS1 QRest SeedS2 SeedR t × SeedS2) × (Fin t → SeedR)
-private abbrev FalseH7 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
+abbrev FalseH7 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
   (FalseH6 Hist SeedS1 QRest SeedS2 SeedR t × SeedR) × ((Fin t → SeedS1 × QRest) × (Fin t → SeedS2))
-private abbrev FalseH8 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
+abbrev FalseH8 (Hist SeedS1 QRest SeedS2 SeedR : Type) (t : ℕ) :=
   FalseH7 Hist SeedS1 QRest SeedS2 SeedR t × (Fin t → SeedR)
 
 /-- **One Full Round of CGL16 Flip-Flop (`b₀ = true`)**:
@@ -964,3 +969,5 @@ theorem cgl_iter_nm_tvd
         nlinarith
 
 end Erdos78CZ16
+
+end

@@ -1,4 +1,9 @@
-import Mod4b_RAM_Horner
+module
+
+public import Mod4b_RAM_Horner
+
+@[expose] public section
+
 
 /-!
 # Module 2g: Sequential-to-Joint `Fin t` Independence & Multi-Round ACB Induction
@@ -214,3 +219,5 @@ lemma acb_linear_error_accumulation (err : ℕ → ℝ) (step_err : ℝ)
 end MultiRoundACB
 
 end Erdos78CZ16
+
+end

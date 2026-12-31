@@ -1,4 +1,9 @@
-import Mod2y18_Rows
+module
+
+public import Mod2y18_Rows
+
+@[expose] public section
+
 namespace Erdos78CZ16
 open Finset
 
@@ -39,3 +44,5 @@ theorem public_depth3 {X Y Z O : Type}
     (hrows _ G hi hg) (hlow G hsize) (hhigh G hsize)
 
 end Erdos78CZ16
+
+end

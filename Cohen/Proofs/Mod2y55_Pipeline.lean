@@ -1,4 +1,9 @@
-import Mod2y54_Fill
+module
+
+public import Mod2y54_Fill
+
+@[expose] public section
+
 /-! Register 14 counts down to the zero required by the evaluator. -/
 namespace Erdos78CZ16
 
@@ -55,3 +60,5 @@ theorem pipeline55_spec (N R B T F : ℕ) (hm : 68 ≤ scaleM N) (hR : 17 ≤ R)
 
 #print axioms pipeline55_spec
 end Erdos78CZ16
+
+end

@@ -1,4 +1,9 @@
-import Mod2r_ShannonMinEntropy
+module
+
+public import Mod2r_ShannonMinEntropy
+
+@[expose] public section
+
 
 /-!
 # Module 2s: Field-Generic Truncated Polynomial-Affine Extractor & Deficient-Seed Lemma
@@ -357,3 +362,5 @@ theorem strongExt_deficient_seed_tvd {S X Y : Type*}
 end DeficientSeedStrongExt
 
 end Erdos78CZ16
+
+end

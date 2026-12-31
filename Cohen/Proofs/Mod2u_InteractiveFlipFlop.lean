@@ -1,4 +1,9 @@
-import Mod2t_BinFieldExt
+module
+
+public import Mod2t_BinFieldExt
+
+@[expose] public section
+
 
 /-!
 # Module 2u: Rectangle-Map Interactive Protocol & Multi-Round Flip-Flop Security
@@ -649,3 +654,5 @@ theorem interactive_alice_ext_step
 end RectangleMapProtocol
 
 end Erdos78CZ16
+
+end

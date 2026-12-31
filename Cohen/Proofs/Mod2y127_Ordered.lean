@@ -1,4 +1,9 @@
-import Mod2y126_Vertices
+module
+
+public import Mod2y126_Vertices
+
+@[expose] public section
+
 /-! Saturating subtraction turns two failure bits and one validity bit into one guard. -/
 namespace Erdos78CZ16
 
@@ -86,3 +91,5 @@ theorem ordered127_spec {R B N u y F : ℕ} (p : RAMProg) (s : List ℕ) (i : Li
 
 #print axioms ordered127_spec
 end Erdos78CZ16
+
+end

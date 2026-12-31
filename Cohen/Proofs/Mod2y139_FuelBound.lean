@@ -1,4 +1,9 @@
-import Mod2y138_Exponent140
+module
+
+public import Mod2y138_Exponent140
+
+@[expose] public section
+
 /-! Explicit sixth-degree clock for the 138 program and a uniform `8L` space bound. -/
 namespace Erdos78CZ16
 open Filter Real ComplexityTheory Computability BitstringEncoding Polynomial
@@ -52,3 +57,5 @@ theorem fuel139 {R : ℕ} {init : RAMProg} (hr : 242 ≤ R)
 #print axioms clock139_bound
 #print axioms fuel139
 end Erdos78CZ16
+
+end

@@ -1,5 +1,10 @@
-import Mod2y24_Dyadic
-import AG_AffineBridge
+module
+
+public import Mod2y24_Dyadic
+public import AG_AffineBridge
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -115,3 +120,5 @@ theorem tagged_error_cutoff (M q : ℕ) (hm : 0 < M) (β δ : ℝ)
   nlinarith
 
 end Erdos78CZ16
+
+end

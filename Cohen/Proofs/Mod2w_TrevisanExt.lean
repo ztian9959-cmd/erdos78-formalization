@@ -1,4 +1,9 @@
-import Mod2v_CGL_FlipFlop
+module
+
+public import Mod2v_CGL_FlipFlop
+
+@[expose] public section
+
 
 /-!
 # Module 2w: Elementary RS-Hadamard List Decoding & Trevisan Strong Seeded Extractor
@@ -468,3 +473,5 @@ theorem rsh_list_decoding_bound (k d : ℕ)
 end RSHadamardListDecoding
 
 end Erdos78CZ16
+
+end

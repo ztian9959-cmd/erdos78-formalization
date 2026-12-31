@@ -1,7 +1,12 @@
-import FormalConjecturesUtil
-import Mod2y35_Joint
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Data.Finset.Sort
+module
+
+public import FormalConjecturesUtil
+public import Mod2y35_Joint
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Data.Finset.Sort
+
+@[expose] public section
+
 
 /-! Conditional reduction from rectangular dispersion to the Cohen graph bound. -/
 namespace Erdos78CZ16
@@ -100,3 +105,5 @@ theorem cohen_of_instances (C : ℝ) (hC : 0 < C)
   exact rectangle_to_graph I.left I.right I.color I.size I.disperses adj I.computes
 
 end Erdos78CZ16
+
+end

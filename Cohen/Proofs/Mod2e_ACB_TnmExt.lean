@@ -1,4 +1,9 @@
-import Mod2d_AlternatingExt
+module
+
+public import Mod2d_AlternatingExt
+
+@[expose] public section
+
 
 /-!
 # Module 2e: Flip-Flop Two-Step Engine & Sequential-to-Joint `t`-wise Independence Bridge
@@ -362,3 +367,5 @@ lemma tvd_prod_uniform_of_prefix_and_step
 end SequentialToJoint
 
 end Erdos78CZ16
+
+end

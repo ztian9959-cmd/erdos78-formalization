@@ -1,4 +1,9 @@
-import Mod2y7_Balanced
+module
+
+public import Mod2y7_Balanced
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -65,3 +70,5 @@ theorem iter_bits (j : ℕ) (p η Δ : ℝ)
       ring
 
 end Erdos78CZ16
+
+end

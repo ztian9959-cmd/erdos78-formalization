@@ -1,4 +1,9 @@
-import Mod3_TribesFooling
+module
+
+public import Mod3_TribesFooling
+
+@[expose] public section
+
 
 /-!
 # Module 3 (Part 3): Full NOBF Resilience Bounds for Monotone Tribes
@@ -363,3 +368,5 @@ theorem support_hits_both_of_strict_prob {α : Type*} [Fintype α]
 end NOBFResilience
 
 end Erdos78CZ16
+
+end

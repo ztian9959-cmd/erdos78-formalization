@@ -1,4 +1,9 @@
-import Mod2y86_Load
+module
+
+public import Mod2y86_Load
+
+@[expose] public section
+
 /-! A contiguous scratch region shared by successive extractor calls. -/
 namespace Erdos78CZ16
 
@@ -89,3 +94,5 @@ theorem scratch87_eq (k : ℕ) :
 end Erdos78CZ16
 
 
+
+end

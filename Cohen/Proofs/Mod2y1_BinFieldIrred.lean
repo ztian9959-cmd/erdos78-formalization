@@ -1,6 +1,11 @@
-import Mod2t_BinFieldExt
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.Data.Nat.Multiplicity
+module
+
+public import Mod2t_BinFieldExt
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.Data.Nat.Multiplicity
+
+@[expose] public section
+
 
 /-!
 # Module 2y1: Explicit Irreducible Binomials `X^(3^r) + α` over `BinField k`
@@ -66,7 +71,7 @@ theorem lte_three_dvd_exp (q d e s : ℕ) (hq : 1 ≤ q) (hd : 1 ≤ d)
     (he : 3 ^ e ∣ q ^ d - 1) :
     3 ^ (e - s) ∣ d := by
   induction d using Nat.strong_induction_on generalizing e with
-  | h d ih =>
+  | ind d ih =>
     by_cases hle : e ≤ s
     · rw [Nat.sub_eq_zero_of_le hle, pow_zero]; exact one_dvd d
     · have hgt : s < e := Nat.lt_of_not_ge hle
@@ -208,7 +213,7 @@ lemma binFieldBinomial_monic (k r : ℕ) : (binFieldBinomial k r).Monic :=
   Polynomial.monic_X_pow_sub_C (binFieldGen k) (by positivity)
 
 lemma binFieldBinomial_natDegree (k r : ℕ) : (binFieldBinomial k r).natDegree = 3 ^ r :=
-  Polynomial.natDegree_X_pow_sub_C
+  Polynomial.natDegree_X_pow_sub_C _
 
 /-- **Main Theorem**: `binFieldBinomial k r = Y^(3^r) - α` is **IRREDUCIBLE** over `BinField k`
 for EVERY `k, r : ℕ`! -/
@@ -327,3 +332,5 @@ theorem binFieldBinomial_irreducible (k r : ℕ) : Irreducible (binFieldBinomial
   omega
 
 end Erdos78CZ16
+
+end

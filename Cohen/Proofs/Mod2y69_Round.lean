@@ -1,4 +1,9 @@
-import Mod2y68_Address
+module
+
+public import Mod2y68_Address
+
+@[expose] public section
+
 /-! One complete modular square, with disjoint input, output and scratch buffers. -/
 namespace Erdos78CZ16
 
@@ -103,3 +108,5 @@ theorem round69_spec (R B A Z U k r n f : ℕ) (c : Fin (3^r) → BinField k)
 #print axioms round69_spec
 end Erdos78CZ16
 
+
+end

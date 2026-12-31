@@ -1,5 +1,10 @@
-import Mod2b_ChainRule_Hash
-import Mod3_ResilientNOBF
+module
+
+public import Mod2b_ChainRule_Hash
+public import Mod3_ResilientNOBF
+
+@[expose] public section
+
 
 /-!
 # Module 2c: Markov Bad-Row Bound & CZ16 End-to-End Rectangle Disperser Theorem
@@ -157,3 +162,5 @@ theorem cz16_rectangle_disperser {M B_cl : ℕ}
 end CZ16Master
 
 end Erdos78CZ16
+
+end

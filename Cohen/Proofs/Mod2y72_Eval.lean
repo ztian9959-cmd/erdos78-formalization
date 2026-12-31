@@ -1,4 +1,9 @@
-import Mod2y71_Multi
+module
+
+public import Mod2y71_Multi
+
+@[expose] public section
+
 /-! A PV coordinate from a prepared input array. The Horner accumulator follows scratch. -/
 namespace Erdos78CZ16
 
@@ -66,3 +71,5 @@ theorem eval72_spec (R B L U X0 k r d M f : ℕ) (j : Fin M) (c : Fin (3^r) → 
 
 #print axioms eval72_spec
 end Erdos78CZ16
+
+end

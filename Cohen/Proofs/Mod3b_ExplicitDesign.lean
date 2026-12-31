@@ -1,4 +1,9 @@
-import Mod2c_CZ16_Master
+module
+
+public import Mod2c_CZ16_Master
+
+@[expose] public section
+
 
 /-!
 # Module 3b: Explicit Reed–Solomon / Polynomial Low-Collision Clause Family over `ZMod p`
@@ -229,3 +234,5 @@ theorem rsClause_bad_first_moment (p d w : ℕ) [NeZero p]
 end PolynomialDesign
 
 end Erdos78CZ16
+
+end

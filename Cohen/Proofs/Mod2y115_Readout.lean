@@ -1,4 +1,9 @@
-import Mod2y113_Frame
+module
+
+public import Mod2y113_Frame
+
+@[expose] public section
+
 /-! Use the protected pointer in register 16 to expose the row bit to the table loop. -/
 namespace Erdos78CZ16
 open Polynomial BitstringEncoding
@@ -46,3 +51,5 @@ theorem readout115_spec (R N u v X : ℕ) (s : List ℕ) (m : List Bool)
 
 #print axioms readout115_spec
 end Erdos78CZ16
+
+end

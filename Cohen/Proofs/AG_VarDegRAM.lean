@@ -1,4 +1,9 @@
-import Mod4e_RAM_Depth3Full
+module
+
+public import Mod4e_RAM_Depth3Full
+
+@[expose] public section
+
 
 /-!
 # AG_VarDegRAM: Single Fixed Variable-Degree `rsPart` Depth-3 RAM Evaluator (`InRAM 17`)
@@ -455,3 +460,5 @@ theorem progDepth3Var_spec (d c f p w : ℕ) (i : List Bool) (rs : List ℕ) (m 
 end VarDegRAM
 
 end Erdos78CZ16
+
+end

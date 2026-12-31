@@ -1,4 +1,9 @@
-import Mod2y4_Transport
+module
+
+public import Mod2y4_Transport
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -73,3 +78,5 @@ theorem qAlignedWidth (a b t K p L : ℕ) (hl : 0 < L) :
     exact_mod_cast (show 1 + (a+b)*t + K + p < (d+1)*L - a by omega)
 
 end Erdos78CZ16
+
+end

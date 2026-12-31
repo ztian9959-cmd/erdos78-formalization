@@ -1,4 +1,9 @@
-import Mod2y108_Query
+module
+
+public import Mod2y108_Query
+
+@[expose] public section
+
 /-! Serialize the left vertex and append the index above the low GUV bits. -/
 namespace Erdos78CZ16
 
@@ -69,3 +74,5 @@ theorem blocks110_spec {R B : ℕ} (k X : ℕ) (hk : 210 ≤ k)
 
 #print axioms blocks110_spec
 end Erdos78CZ16
+
+end

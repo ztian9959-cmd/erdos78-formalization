@@ -1,4 +1,9 @@
-import Mod2y110_Blocks
+module
+
+public import Mod2y110_Blocks
+
+@[expose] public section
+
 /-! Restore the row register interface and evaluate a packed extractor row. -/
 namespace Erdos78CZ16
 open Polynomial BitstringEncoding
@@ -67,3 +72,5 @@ theorem join111_spec (R N u v X : ℕ) (s : List ℕ) (m : List Bool)
 
 #print axioms join111_spec
 end Erdos78CZ16
+
+end

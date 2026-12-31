@@ -1,5 +1,10 @@
-import Mod2y65_Square
-import AG_RAMBinField3
+module
+
+public import Mod2y65_Square
+public import AG_RAMBinField3
+
+@[expose] public section
+
 /-! Coefficient arrays for the actual binary-field PV coordinates. -/
 namespace Erdos78CZ16
 open Polynomial
@@ -63,3 +68,5 @@ theorem horner66 (k r d m : ℕ) (c : Fin (3^r) → BinField k) (x : BinField k)
 end Erdos78CZ16
 
 
+
+end

@@ -1,4 +1,9 @@
-import Mod2y130_TowerLevel
+module
+
+public import Mod2y130_TowerLevel
+
+@[expose] public section
+
 /-! Full double-buffered RAM evaluator for `guvTowerExt`, connecting
 `coords114_towerMem118` and `low114` directly to `MemBits ... (ext110 k hk y r).val`. -/
 namespace Erdos78CZ16
@@ -438,3 +443,5 @@ theorem tower114_eval131 (R B U a S0 S1 k f : ℕ) (hk : 210 ≤ k)
 #print axioms towerEval131_spec
 #print axioms tower114_eval131
 end Erdos78CZ16
+
+end

@@ -1,4 +1,9 @@
-import Mod2y90_Full
+module
+
+public import Mod2y90_Full
+
+@[expose] public section
+
 /-! The loop may change control registers without invalidating the four call configurations. -/
 namespace Erdos78CZ16
 
@@ -21,3 +26,5 @@ theorem Layout89.rebase91 {R B k X Y Z J K A : ℕ} {s t : List ℕ}
 
 #print axioms Layout89.rebase91
 end Erdos78CZ16
+
+end

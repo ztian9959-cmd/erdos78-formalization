@@ -1,4 +1,9 @@
-import Mod2x1_CGL_Steps
+module
+
+public import Mod2x1_CGL_Steps
+
+@[expose] public section
+
 
 /-!
 # Module 2x2: Interactive State-Extraction Step (`ExtQ(rAlice, qBob)`)
@@ -1020,3 +1025,5 @@ theorem interactive_q_ext_step
   linarith
 
 end Erdos78CZ16
+
+end

@@ -1,4 +1,9 @@
-import Mod2y136_FinishPrep
+module
+
+public import Mod2y136_FinishPrep
+
+@[expose] public section
+
 /-! Explicit `C = 140` statement with a concrete adjacency program. -/
 namespace Erdos78CZ16
 open Filter Real ComplexityTheory Computability BitstringEncoding
@@ -78,3 +83,5 @@ theorem exponent140 {R : ℕ} {init : RAMProg} {P : Polynomial ℕ}
 
 #print axioms exponent140
 end Erdos78CZ16
+
+end

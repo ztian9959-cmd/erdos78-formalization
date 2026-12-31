@@ -1,5 +1,10 @@
-import Overlap
-import FormalConjectures.ErdosProblems.«78»
+module
+
+public import Overlap
+public import FormalConjectures.ErdosProblems.«78»
+
+@[expose] public section
+
 /-! From a two-source balance estimate to robust graphs at the original width. -/
 open Finset Filter SimpleGraph ComplexityTheory Erdos78
 namespace Overlap78
@@ -84,3 +89,5 @@ theorem clean {p : Oracle} {D : ℕ} (h : robust p D) :
 #print axioms liftFlat
 #print axioms clean
 end Overlap78
+
+end

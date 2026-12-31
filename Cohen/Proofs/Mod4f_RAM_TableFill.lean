@@ -1,4 +1,9 @@
-import Mod4e_RAM_Depth3Full
+module
+
+public import Mod4e_RAM_Depth3Full
+
+@[expose] public section
+
 
 /-!
 # Module 4f: Verified `InRAM` Bit-Table Writer (`progTableFill`) & Depth-3 Composition
@@ -141,3 +146,5 @@ theorem progTableFill_spec (R r_cnt r_bit r_one : ℕ) (bitProg : RAMProg)
 end RAMTableFill
 
 end Erdos78CZ16
+
+end

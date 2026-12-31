@@ -1,6 +1,11 @@
-import AG_RAMToTM2
-import AG_VarDegRAM
-import Mod4f_RAM_TableFill
+module
+
+public import AG_RAMToTM2
+public import AG_VarDegRAM
+public import Mod4f_RAM_TableFill
+
+@[expose] public section
+
 
 /-!
 # AG_RAMBridge: Compositional `evalRAMB` Hoare Logic & `progDepth3Var` Bridge
@@ -1064,3 +1069,5 @@ theorem progDepth3Var_evalRAMB_spec (R B d f p w : ℕ) (hR : 17 ≤ R)
 end ProgDepth3VarBridge
 
 end Erdos78CZ16
+
+end

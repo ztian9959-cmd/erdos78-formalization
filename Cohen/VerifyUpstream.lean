@@ -1,6 +1,11 @@
-import FormalConjectures.ErdosProblems.«78»
-import Mod2y135_GUVParams
-import Mod2y136_FinishPrep
+module
+
+public import FormalConjectures.ErdosProblems.«78»
+public import Mod2y135_GUVParams
+public import Mod2y136_FinishPrep
+
+@[expose] public section
+
 
 /-!
 # Upstream Statement Alignment for `Erdos78.erdos_78.variants.cohen`
@@ -21,3 +26,5 @@ theorem cohenProof : type_of% @Erdos78.erdos_78.variants.cohen := by
 #print axioms cohenProof
 
 end Audit78
+
+end

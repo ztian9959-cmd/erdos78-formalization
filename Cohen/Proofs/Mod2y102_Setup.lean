@@ -1,4 +1,9 @@
-import Mod2y101_Geometry
+module
+
+public import Mod2y101_Geometry
+
+@[expose] public section
+
 /-! Fixed straight-line row setup. Only field scales, widths and X are supplied. -/
 namespace Erdos78CZ16
 
@@ -462,3 +467,5 @@ theorem setup102_spec (R B a X L : ℕ) (s0 : List ℕ) (i m : List Bool)
 
 #print axioms setup102_spec
 end Erdos78CZ16
+
+end

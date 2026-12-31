@@ -1,5 +1,10 @@
-import Mod2j_ExplicitIrred
-import Mod2s_TruncPolyExt_Deficit
+module
+
+public import Mod2j_ExplicitIrred
+public import Mod2s_TruncPolyExt_Deficit
+
+@[expose] public section
+
 
 /-!
 # Module 2t: Explicit Binary Extension Field `BinField k = F₂[X] / (X^(2*3^k) + X^(3^k) + 1)`
@@ -222,3 +227,5 @@ theorem binFieldTruncExt_strongExt (k b d : ℕ) (hb : b ≤ 2 * 3 ^ k)
 end ExplicitBinField
 
 end Erdos78CZ16
+
+end

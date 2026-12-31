@@ -1,4 +1,9 @@
-import Mod2a_LeftoverHash
+module
+
+public import Mod2a_LeftoverHash
+
+@[expose] public section
+
 
 /-!
 # Module 2b: Conditional Distributions, Min-Entropy Chain Rule, and Explicit ZMod p Universal Hash
@@ -160,3 +165,5 @@ theorem affineHash_strongExt (p : ℕ) [Fact p.Prime] (k ε : ℝ)
 end ExplicitAffineHash
 
 end Erdos78CZ16
+
+end

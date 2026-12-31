@@ -1,4 +1,9 @@
-import Mod2y70_Swap
+module
+
+public import Mod2y70_Swap
+
+@[expose] public section
+
 /-! Repeated PV squaring. Register 39 always points at the newest array. -/
 namespace Erdos78CZ16
 
@@ -89,3 +94,5 @@ theorem multi71_spec (R B L U k r n N f : ℕ) (c : Fin (3^r) → BinField k)
 
 #print axioms multi71_spec
 end Erdos78CZ16
+
+end

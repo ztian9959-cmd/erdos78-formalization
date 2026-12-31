@@ -1,4 +1,9 @@
-import Mod2y91_Control
+module
+
+public import Mod2y91_Control
+
+@[expose] public section
+
 /-! Traverse all advice bits with a fresh register reference at each round. -/
 namespace Erdos78CZ16
 
@@ -62,3 +67,5 @@ theorem traverse92 (k : ℕ) (hk : 46 ≤ k) {N : ℕ} (adv : Fin N → Bool)
 #print axioms traverseReady92
 #print axioms traverse92
 end Erdos78CZ16
+
+end

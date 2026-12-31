@@ -1,4 +1,9 @@
-import Mod4c_RAM_Quantifiers
+module
+
+public import Mod4c_RAM_Quantifiers
+
+@[expose] public section
+
 
 /-!
 # Module 4d: Verified `InRAM` Depth-3 `rsPartClause` Resilient Function Evaluator
@@ -293,3 +298,5 @@ theorem progEvalCode_spec (R r_code r_acc r_xpow r_x r_p r_dig : ℕ)
 end RAMEvalCode
 
 end Erdos78CZ16
+
+end

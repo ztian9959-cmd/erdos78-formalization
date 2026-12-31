@@ -1,4 +1,9 @@
-import AG_RAMDecode
+module
+
+public import AG_RAMDecode
+
+@[expose] public section
+
 
 /-!
 # AG_RAMParams: Low-Bit Nat Decoding, Prime Search (`explicitPrime`), & Scale Bounds
@@ -582,3 +587,5 @@ theorem progNextPrime_spec (R B r_p r_res r_d r_tmp r_one : ℕ)
 end PrimeSearch
 
 end Erdos78CZ16
+
+end

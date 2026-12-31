@@ -1,4 +1,9 @@
-import AG_GUVBridge
+module
+
+public import AG_GUVBridge
+
+@[expose] public section
+
 
 /-!
 # AG_GUVBlockRate: High-Rate Split Verification, PV Rate-`(1 - 1/R)` Params & Iterated GUV Amplification
@@ -309,3 +314,5 @@ theorem guv_block_amp_step_tvd {W₁ W₂ S₀ S₁ Z : Type*}
 end IteratedSeedReuse
 
 end Erdos78CZ16
+
+end

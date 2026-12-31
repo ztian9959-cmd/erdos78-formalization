@@ -1,4 +1,9 @@
-import AG_RAMTrevisan3
+module
+
+public import AG_RAMTrevisan3
+
+@[expose] public section
+
 
 /-!
 # AG_RAMAdvice: Verified `evalRAMB` Implementation of `explicitAdviceCode (pointAdvice ...)`
@@ -497,3 +502,5 @@ theorem progEvalBitsPoly_spec
 end EvalBitsPoly
 
 end Erdos78CZ16
+
+end

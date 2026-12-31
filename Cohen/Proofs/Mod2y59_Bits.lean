@@ -1,4 +1,9 @@
-import Mod2y58_Color
+module
+
+public import Mod2y58_Color
+
+@[expose] public section
+
 /-! Serialize a bounded register into a little-endian memory block. -/
 namespace Erdos78CZ16
 
@@ -105,3 +110,5 @@ end Erdos78CZ16
 
 
 
+
+end

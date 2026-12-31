@@ -1,5 +1,10 @@
-import Mod2y33_Init
-import Mod2y5_QBudget
+module
+
+public import Mod2y33_Init
+public import Mod2y5_QBudget
+
+@[expose] public section
+
 namespace Erdos78CZ16
 
 theorem step_width (n a r : ℕ) (hn : 2^33 ≤ n) (ha : a ≤ 16*n^28)
@@ -77,3 +82,5 @@ theorem shared_step (P D R : Type) [Fintype P] [Fintype D] [Fintype R]
   linarith only [huv,hq,hs,show (0:ℝ)<2^(-p) by positivity]
 
 end Erdos78CZ16
+
+end

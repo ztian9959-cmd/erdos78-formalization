@@ -1,4 +1,9 @@
-import Mod2y73_Advance
+module
+
+public import Mod2y73_Advance
+
+@[expose] public section
+
 /-! Reload the counters and advance one PV coordinate. -/
 namespace Erdos78CZ16
 
@@ -69,3 +74,5 @@ theorem next74_spec (R B L U X0 k r d M f : ℕ) (j : Fin M) (hj : 0 < j.val) (c
 #print axioms next74_spec
 end Erdos78CZ16
 
+
+end

@@ -1,4 +1,9 @@
-import Mod2p_MomentSampler
+module
+
+public import Mod2p_MomentSampler
+
+@[expose] public section
+
 
 /-!
 # Module 2q: Complete Explicit Polynomial Averaging Sampler Theorem
@@ -233,3 +238,5 @@ theorem polySampler_averaging_bound (p ℓ t : ℕ) [Fact p.Prime]
 end PolyAveragingSampler
 
 end Erdos78CZ16
+
+end

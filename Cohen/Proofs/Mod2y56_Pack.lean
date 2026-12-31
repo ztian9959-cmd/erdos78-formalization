@@ -1,4 +1,9 @@
-import Mod2y55_Pipeline
+module
+
+public import Mod2y55_Pipeline
+
+@[expose] public section
+
 /-! Read packed row arguments from adjacent little-endian bit blocks. -/
 namespace Erdos78CZ16
 
@@ -51,3 +56,5 @@ theorem read56_spec {M W : ℕ} (hW : Nat.clog 2 M ≤ W) (r : Fin M)
 #print axioms packed56
 #print axioms read56_spec
 end Erdos78CZ16
+
+end

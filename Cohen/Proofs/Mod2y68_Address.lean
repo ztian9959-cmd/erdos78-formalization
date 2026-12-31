@@ -1,4 +1,9 @@
-import Mod2y67_Cell
+module
+
+public import Mod2y67_Cell
+
+@[expose] public section
+
 /-! Countdown and address calculation for one PV scatter step. -/
 namespace Erdos78CZ16
 
@@ -111,3 +116,5 @@ theorem addr68_spec (R B A Z D W j : ℕ) (s : List ℕ) (i m : List Bool)
 #print axioms addr68_spec
 end Erdos78CZ16
 
+
+end

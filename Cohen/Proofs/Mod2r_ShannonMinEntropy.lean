@@ -1,5 +1,10 @@
-import Mod2q_PolySamplerBound
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import Mod2q_PolySamplerBound
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
+
 
 /-!
 # Module 2r: Shannon Entropy, Fano Small-Set Bound & High-Rate Min-Entropy Bridge
@@ -251,3 +256,5 @@ theorem shannon_close_to_minEntropy {t : ℕ} (ht : 0 < t)
 end ShannonEntropyCore
 
 end Erdos78CZ16
+
+end

@@ -1,4 +1,9 @@
-import Mod2y13_Assemble
+module
+
+public import Mod2y13_Assemble
+
+@[expose] public section
+
 open Finset
 namespace Erdos78CZ16
 
@@ -187,3 +192,5 @@ theorem cgl_iter_public_seed
   linarith [mul_le_mul_of_nonneg_right hh hδT.le]
 
 end Erdos78CZ16
+
+end

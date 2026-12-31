@@ -1,4 +1,9 @@
-import Mod2y95_Row
+module
+
+public import Mod2y95_Row
+
+@[expose] public section
+
 /-! Discharge all five buffer separation obligations with one packed workspace. -/
 namespace Erdos78CZ16
 
@@ -29,3 +34,5 @@ theorem layout96 {k R B X Y Z J K A : ℕ} (hk : 46 ≤ k) (r : List ℕ)
 
 #print axioms layout96
 end Erdos78CZ16
+
+end

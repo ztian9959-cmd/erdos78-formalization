@@ -1,4 +1,9 @@
-import Mod2y92_Traverse
+module
+
+public import Mod2y92_Traverse
+
+@[expose] public section
+
 /-! Feed the low bits of y directly to the first W call. -/
 namespace Erdos78CZ16
 
@@ -30,3 +35,5 @@ theorem init93_spec (k : ℕ) (hk : 46 ≤ k)
 
 #print axioms init93_spec
 end Erdos78CZ16
+
+end

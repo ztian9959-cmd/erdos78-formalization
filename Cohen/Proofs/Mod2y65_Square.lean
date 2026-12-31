@@ -1,4 +1,9 @@
-import Mod2y64_PV
+module
+
+public import Mod2y64_PV
+
+@[expose] public section
+
 /-! In characteristic two, a square modulo X^D-g is a permutation with a conditional factor. -/
 namespace Erdos78CZ16
 open Polynomial
@@ -70,3 +75,5 @@ theorem square65 {D : ℕ} (g : F) (c : Fin D → F) (hD : 0 < D) :
 end Erdos78CZ16
 
 
+
+end

@@ -1,4 +1,9 @@
-import AG_SamplerObstructions
+module
+
+public import AG_SamplerObstructions
+
+@[expose] public section
+
 
 /-!
 # AG_SmallBadSamplers: Small-Bad-Set Sampler Bridges (Route I) & `rsPart` Bridge (Route II)
@@ -423,3 +428,5 @@ theorem strongExt_tagged_rsPart_good_partition
 end RSPartBridge
 
 end Erdos78CZ16
+
+end

@@ -1,5 +1,10 @@
-import Mod2y106_Scale
-import Mod2y107_Banks
+module
+
+public import Mod2y106_Scale
+public import Mod2y107_Banks
+
+@[expose] public section
+
 /-! A single row on a genuine encoded graph query, with polynomial register and time bounds. -/
 namespace Erdos78CZ16
 open Polynomial BitstringEncoding
@@ -35,3 +40,5 @@ theorem query108_spec (R N u v X : ℕ) (s : List ℕ) (m : List Bool)
 
 #print axioms query108_spec
 end Erdos78CZ16
+
+end

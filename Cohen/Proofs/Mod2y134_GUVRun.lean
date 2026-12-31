@@ -1,5 +1,10 @@
-import Mod2y133_GUVBounds
-import Mod2y116_SeedWrite
+module
+
+public import Mod2y133_GUVBounds
+public import Mod2y116_SeedWrite
+
+@[expose] public section
+
 /-! End-to-end GUV extractor RAM execution: chains `bits59` (write y), `seedwrite116`
 (write row seed), `pvCollect132` (PV coordinates), `towerEval131` (GUV tower), and
 `progMemCopy` (copy output low bits to `N + wx89 k`).
@@ -827,3 +832,5 @@ theorem guvRun134_spec (R B N : ℕ) (hm : 68 ≤ scaleM N)
 
 #print axioms guvRun134_spec
 end Erdos78CZ16
+
+end

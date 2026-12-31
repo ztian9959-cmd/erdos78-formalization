@@ -1,5 +1,10 @@
-import Mod2e_ACB_TnmExt
-import Mod3c_DesignParams
+module
+
+public import Mod2e_ACB_TnmExt
+public import Mod3c_DesignParams
+
+@[expose] public section
+
 
 /-!
 # Module 2f: Almost-Universal Leftover Hash Lemma & Explicit `O(log w)`-Seed Polynomial Extractor
@@ -308,3 +313,5 @@ theorem polyEval_comp_almostUniversal (p d : ℕ) [Fact p.Prime]
 end PolyEvalHash
 
 end Erdos78CZ16
+
+end

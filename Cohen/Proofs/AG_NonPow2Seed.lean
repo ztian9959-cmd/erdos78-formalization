@@ -1,4 +1,9 @@
-import AG_RSPartBridge
+module
+
+public import AG_RSPartBridge
+
+@[expose] public section
+
 
 /-!
 # AG_NonPow2Seed: Non-Power-of-2 Row-Tag Embedding into Binary Seed Space `Fin (2^W)`
@@ -227,3 +232,5 @@ theorem cz16_rsPart_binary_seed_disperser
 end NonPow2Embedding
 
 end Erdos78CZ16
+
+end

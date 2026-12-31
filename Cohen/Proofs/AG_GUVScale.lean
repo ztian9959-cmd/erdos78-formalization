@@ -1,4 +1,9 @@
-import AG_GUVParams
+module
+
+public import AG_GUVParams
+
+@[expose] public section
+
 
 /-!
 # AG_GUVScale: Explicit Binary Tower Parameter Family for `Mod2y42_Binary.binary_rectangle42`
@@ -431,3 +436,5 @@ theorem guvCohenScale_bounds (k e_δ : ℕ) (hk : 46 ≤ k) (he : e_δ ≤ 2 * 3
 end CohenScale
 
 end Erdos78CZ16
+
+end

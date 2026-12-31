@@ -1,5 +1,10 @@
-import FloorBound
-import JoinLi
+module
+
+public import FloorBound
+public import JoinLi
+
+@[expose] public section
+
 /-! Actual witnesses from the verified Li assembly. -/
 open ComplexityTheory Filter Erdos78
 namespace Overlap78
@@ -18,3 +23,5 @@ theorem achieved : ∃ D : ℕ, 2 ≤ D ∧ ∃ p : Oracle,
 #print axioms source
 #print axioms achieved
 end Overlap78
+
+end

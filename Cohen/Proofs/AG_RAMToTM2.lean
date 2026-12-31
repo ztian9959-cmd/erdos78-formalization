@@ -1,5 +1,10 @@
-import AG_RAMOpSpec
-import FormalConjecturesForMathlib.Computability.Complexity
+module
+
+public import AG_RAMOpSpec
+public import FormalConjecturesForMathlib.Computability.Complexity
+
+@[expose] public section
+
 
 /-!
 # AG_RAMToTM2: Full `RAMProg → ComplexityTheory.IsPolyTime` Compiler
@@ -778,3 +783,5 @@ theorem ramProg_to_isPolyTime {α : Type} [BitstringEncoding α] (f : α → Boo
 end FullMachine
 
 end Erdos78CZ16
+
+end

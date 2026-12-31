@@ -1,4 +1,9 @@
-import AG_SmallBadSamplers
+module
+
+public import AG_SmallBadSamplers
+
+@[expose] public section
+
 
 /-!
 # AG_PVSampleBridge: Explicit PV-to-`sample` Bridge & Repackaged Condenser-to-`sample` Interface
@@ -138,3 +143,5 @@ theorem condenser_sample_equiv {M bad : ℕ} [NeZero M]
 end CondenserEquiv
 
 end Erdos78CZ16
+
+end

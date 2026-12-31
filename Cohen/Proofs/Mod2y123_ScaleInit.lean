@@ -1,11 +1,16 @@
-import Mod2y122_DepthInit
+module
+
+public import Mod2y122_DepthInit
+
+@[expose] public section
+
 /-! Uniform scale computation, including empty and singleton inputs. -/
 namespace Erdos78CZ16
 
 private theorem logBound123 (b n : ℕ) (hb : 1 < b) :
     Nat.clog b n ≤ n ∧ b ^ Nat.clog b n ≤ b*n+1 := by
   by_cases h : 1 < n
-  · have lt := Nat.pow_pred_clog_lt_self hb h
+  · have lt := Nat.pow_pred_clog_lt_self b h
     have pos := Nat.clog_pos hb h
     constructor
     · have := (Nat.lt_pow_self (n := (Nat.clog b n).pred) hb).trans lt
@@ -83,3 +88,5 @@ theorem scaleInit123_spec {R N B : ℕ} (s : List ℕ) (i m : List Bool)
 
 #print axioms scaleInit123_spec
 end Erdos78CZ16
+
+end

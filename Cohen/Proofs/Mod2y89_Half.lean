@@ -1,4 +1,9 @@
-import Mod2y88_Frame
+module
+
+public import Mod2y88_Frame
+
+@[expose] public section
+
 /-! One CGL half-round with a shared packed buffer and two seed buffers. -/
 namespace Erdos78CZ16
 
@@ -71,3 +76,5 @@ theorem half89_spec (k : ℕ) (hk : 46 ≤ k) (b : Bool)
 #print axioms half89_spec
 end Erdos78CZ16
 
+
+end

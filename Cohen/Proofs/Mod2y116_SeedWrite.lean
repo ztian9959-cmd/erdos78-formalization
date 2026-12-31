@@ -1,4 +1,9 @@
-import Mod2y112_SeedWidth
+module
+
+public import Mod2y112_SeedWidth
+
+@[expose] public section
+
 /-! Write the actual outer-extractor seed from the row index in register 14. -/
 namespace Erdos78CZ16
 
@@ -80,3 +85,5 @@ theorem seedwrite116_spec (R B a k : ℕ)
 
 #print axioms seedwrite116_spec
 end Erdos78CZ16
+
+end

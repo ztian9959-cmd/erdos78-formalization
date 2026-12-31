@@ -1,4 +1,9 @@
-import Mod2y127_Ordered
+module
+
+public import Mod2y127_Ordered
+
+@[expose] public section
+
 /-! Reduce both obligations of cohen49 to one ordered, initialized RAM computation. -/
 namespace Erdos78CZ16
 open BitstringEncoding Polynomial Filter ComplexityTheory
@@ -92,3 +97,5 @@ theorem cohen128 {R : ℕ} {p : RAMProg} {P : Polynomial ℕ}
 #print axioms front128_spec
 #print axioms cohen128
 end Erdos78CZ16
+
+end

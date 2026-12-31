@@ -1,6 +1,11 @@
-import Mod2y38_Inputs
-import AG_NonPow2Seed
-import Mod2y36_Graph
+module
+
+public import Mod2y38_Inputs
+public import AG_NonPow2Seed
+public import Mod2y36_Graph
+
+@[expose] public section
+
 /-! Binary tagged RS rectangles and the ordered graph interface. -/
 namespace Erdos78CZ16
 
@@ -73,3 +78,5 @@ theorem graph_of_rectangle39 {X Z : Type} {N m n K : ℕ}
     fun A ha B hb => hd A ha.ge B hb.ge,hc⟩⟩
 
 end Erdos78CZ16
+
+end

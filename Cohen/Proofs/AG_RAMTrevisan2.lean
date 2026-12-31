@@ -1,4 +1,9 @@
-import AG_RAMTrevisan
+module
+
+public import AG_RAMTrevisan
+
+@[expose] public section
+
 
 /-!
 # AG_RAMTrevisan2: Verified `evalRAMB` Implementation of `explicitTrevisanBitExt`
@@ -436,3 +441,5 @@ theorem progTrevisanGather_spec
 end TrevisanGather
 
 end Erdos78CZ16
+
+end

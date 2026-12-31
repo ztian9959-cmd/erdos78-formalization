@@ -1,6 +1,11 @@
-import Mod2i_ConcreteTnmExt
-import Mod2y2_BinFieldDesign
-import Mod2y16_SeedAverage
+module
+
+public import Mod2i_ConcreteTnmExt
+public import Mod2y2_BinFieldDesign
+public import Mod2y16_SeedAverage
+
+@[expose] public section
+
 
 /-!
 # AG_OuterSampler: Outer Sampler Duplicate-Seed Analysis & Injective Good-Row Bridges
@@ -691,3 +696,5 @@ theorem tagged_seed_minEntropy {M : ℕ} [NeZero M]
 end Bridges
 
 end Erdos78CZ16
+
+end

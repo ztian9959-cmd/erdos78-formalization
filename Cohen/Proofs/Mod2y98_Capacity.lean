@@ -1,4 +1,9 @@
-import Mod2y96_Layout
+module
+
+public import Mod2y96_Layout
+
+@[expose] public section
+
 /-! Bound both scratch areas and design sizes by one cubic in the wider field. -/
 namespace Erdos78CZ16
 
@@ -26,3 +31,5 @@ theorem capacity98 (k A B : ℕ) (h : A + 84*(2*wideField k)^3 ≤ B) :
 
 #print axioms capacity98
 end Erdos78CZ16
+
+end

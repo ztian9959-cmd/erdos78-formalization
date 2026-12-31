@@ -1,11 +1,11 @@
 name = "erdos78_formalization"
 version = "1.0.0"
-defaultTargets = ["Cohen78"]
+defaultTargets = ["Challenge", "Solution"]
 
 [[require]]
 name = "formal_conjectures"
 git = "https://github.com/google-deepmind/formal-conjectures"
-rev = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+rev = "384a0d0e79b08027ae992a3feda8fa75c794806a"
 
 [[lean_lib]]
 name = "Cohen78"
@@ -219,3 +219,27 @@ roots = [
   "Mod4e_RAM_Depth3Full",
   "Mod4f_RAM_TableFill",
 ]
+
+[[lean_lib]]
+name = "OMAReductions"
+srcDir = "Li"
+
+[[lean_lib]]
+name = "LiLeaves"
+srcDir = "Li"
+
+[[lean_lib]]
+name = "Li"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "CohenVerify"
+srcDir = "Cohen"
+roots = ["VerifyUpstream"]

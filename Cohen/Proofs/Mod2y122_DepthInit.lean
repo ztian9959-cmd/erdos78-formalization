@@ -1,4 +1,9 @@
-import Mod2y121_CountInit
+module
+
+public import Mod2y121_CountInit
+
+@[expose] public section
+
 /-! Initialize the outer table from the scale and its ternary power. -/
 namespace Erdos78CZ16
 
@@ -79,3 +84,5 @@ theorem depthInit122_spec {R N B : ℕ} (s : List ℕ) (i m : List Bool)
 
 #print axioms depthInit122_spec
 end Erdos78CZ16
+
+end

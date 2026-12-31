@@ -1,5 +1,10 @@
-import Mod2y49_RAM
-import Mod2y124_DecodeInit
+module
+
+public import Mod2y49_RAM
+public import Mod2y124_DecodeInit
+
+@[expose] public section
+
 /-! Dispatch on the scale before running any large-graph initialization. -/
 namespace Erdos78CZ16
 open BitstringEncoding Polynomial
@@ -124,3 +129,5 @@ theorem small125 (R : ℕ) (p : RAMProg) (P : Polynomial ℕ)
 #print axioms small125
 #print axioms dispatch125_spec
 end Erdos78CZ16
+
+end

@@ -1,4 +1,9 @@
-import Mod2w_TrevisanExt
+module
+
+public import Mod2w_TrevisanExt
+
+@[expose] public section
+
 
 /-!
 # Module 2w2: Nisan–Wigderson Hybrid & Complete Trevisan Strong Seeded Extractor
@@ -633,3 +638,5 @@ theorem trevisanExt_strongExt (k d m_out d_seed d_des : ℕ)
 end TrevisanExtractor
 
 end Erdos78CZ16
+
+end

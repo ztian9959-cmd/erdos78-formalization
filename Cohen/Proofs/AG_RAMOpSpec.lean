@@ -1,4 +1,9 @@
-import AG_RAMOpTM2
+module
+
+public import AG_RAMOpTM2
+
+@[expose] public section
+
 
 /-!
 # AG_RAMOpSpec: Unified Correctness & `O(B^2)` Step Bound for All 10 `RAMProg` Opcodes
@@ -654,3 +659,5 @@ theorem compileOp_spec {Λ : Type*} (R : ℕ) (M : Λ → BStmt (RAMStk R) Λ)
 end CompileOpSpec
 
 end Erdos78CZ16
+
+end

@@ -1,5 +1,10 @@
-import Mod2y84_Extract
-import Mod2y61_Layout
+module
+
+public import Mod2y84_Extract
+public import Mod2y61_Layout
+
+@[expose] public section
+
 /-! Read the high seed of a packed G output directly, while Q consumes the whole block. -/
 namespace Erdos78CZ16
 
@@ -33,3 +38,5 @@ theorem prefix85 (k : ℕ) (hk : 46 ≤ k) (m : List Bool) (a : ℕ)
 #print axioms prefix85
 end Erdos78CZ16
 
+
+end

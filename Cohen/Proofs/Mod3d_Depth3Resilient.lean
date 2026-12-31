@@ -1,4 +1,9 @@
-import Mod2g_MultiRoundACB
+module
+
+public import Mod2g_MultiRoundACB
+
+@[expose] public section
+
 
 /-!
 # Module 3d: Explicit Depth-3 Monotone Resilient Function (`AND-of-Disjoint-Tribes`)
@@ -494,3 +499,5 @@ theorem depth3_nobf_hits_both (μ : FinDist (Fin M → Bool))
 end Depth3ResilientNOBF
 
 end Erdos78CZ16
+
+end

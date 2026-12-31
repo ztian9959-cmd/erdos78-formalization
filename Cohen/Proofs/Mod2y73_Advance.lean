@@ -1,4 +1,9 @@
-import Mod2y72_Eval
+module
+
+public import Mod2y72_Eval
+
+@[expose] public section
+
 /-! Advance from a saved coefficient state, retaining both pointers for the next coordinate. -/
 namespace Erdos78CZ16
 
@@ -74,3 +79,5 @@ theorem advance73 (R B L U X0 k r d M f n N : ℕ) (j : Fin M) (steps : n+N = d*
 #print axioms advance73
 end Erdos78CZ16
 
+
+end

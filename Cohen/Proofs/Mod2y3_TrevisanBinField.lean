@@ -1,5 +1,10 @@
-import Mod2w2_TrevisanNW
-import Mod2y2_BinFieldDesign
+module
+
+public import Mod2w2_TrevisanNW
+public import Mod2y2_BinFieldDesign
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -18,3 +23,5 @@ theorem trevisanBinField_strong (k d m kd t : ℕ)
       (ne_of_lt (show j < i from h))) μ K γ hμ hg hd
 
 end Erdos78CZ16
+
+end

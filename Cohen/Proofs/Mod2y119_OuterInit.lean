@@ -1,4 +1,9 @@
-import Mod2y117_Pipeline
+module
+
+public import Mod2y117_Pipeline
+
+@[expose] public section
+
 /-! Initialize the outer loop from the prime, count and depth. -/
 namespace Erdos78CZ16
 
@@ -70,3 +75,5 @@ theorem outerInit119_spec {R N B : ℕ} (s : List ℕ) (i m : List Bool)
 
 #print axioms outerInit119_spec
 end Erdos78CZ16
+
+end

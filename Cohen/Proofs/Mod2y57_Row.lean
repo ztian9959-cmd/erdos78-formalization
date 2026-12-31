@@ -1,4 +1,9 @@
-import Mod2y56_Pack
+module
+
+public import Mod2y56_Pack
+
+@[expose] public section
+
 /-! Concrete row interface for the explicit coloring. -/
 namespace Erdos78CZ16
 
@@ -46,3 +51,5 @@ theorem color57 (i : ℕ) (hi : 210 ≤ i+8)
 #print axioms width57
 #print axioms color57
 end Erdos78CZ16
+
+end

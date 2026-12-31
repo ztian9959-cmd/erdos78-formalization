@@ -1,6 +1,11 @@
-import AG_GUVBlockRate
-import AG_ExplicitEquiv
-import Mod2t_BinFieldExt
+module
+
+public import AG_GUVBlockRate
+public import AG_ExplicitEquiv
+public import Mod2t_BinFieldExt
+
+@[expose] public section
+
 
 /-!
 # AG_GUVTower: Concrete Linear-Tower Strong Seeded Extractor (`Mod2n` + `Mod2t` + `AG_GUVBlockRate`)
@@ -600,3 +605,5 @@ theorem pv_guvTower_strongExt {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 end ConcreteOuterExtractor
 
 end Erdos78CZ16
+
+end

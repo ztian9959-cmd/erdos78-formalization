@@ -1,4 +1,9 @@
-import Mod2y96_Layout
+module
+
+public import Mod2y96_Layout
+
+@[expose] public section
+
 /-! Populate five call banks from shared low registers, without touching the row inputs. -/
 namespace Erdos78CZ16
 
@@ -185,3 +190,5 @@ theorem config97 {R B k X Y Z J K A : ℕ} (s : List ℕ) (i m : List Bool)
 
 #print axioms config97
 end Erdos78CZ16
+
+end

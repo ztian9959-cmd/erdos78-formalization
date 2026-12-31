@@ -1,5 +1,10 @@
-import AG_GUVTower
-import Mod2y1_BinFieldIrred
+module
+
+public import AG_GUVTower
+public import Mod2y1_BinFieldIrred
+
+@[expose] public section
+
 
 /-!
 # AG_GUVConcrete: Zero-Hypothesis Binary-Seed Concrete Outer Strong Extractor
@@ -567,3 +572,5 @@ theorem guvConcreteBinaryExt_clean
 end ConcreteBinaryExtractor
 
 end Erdos78CZ16
+
+end

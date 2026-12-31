@@ -1,4 +1,9 @@
-import Overlap
+module
+
+public import Overlap
+
+@[expose] public section
+
 /-! A finite lower bound for quarter-balanced binary matrices. -/
 namespace Overlap78
 open Finset
@@ -147,3 +152,5 @@ theorem forbidden {r l : ℕ} (hl : l ≤ r) (hl2 : r < 2*l)
   nlinarith
 #print axioms forbidden
 end Overlap78
+
+end

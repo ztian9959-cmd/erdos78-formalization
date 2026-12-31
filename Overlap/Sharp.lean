@@ -1,4 +1,9 @@
-import Overlap
+module
+
+public import Overlap
+
+@[expose] public section
+
 /-! Local sharpness up to the diagonal term. -/
 open Finset
 namespace Overlap78
@@ -51,3 +56,5 @@ theorem obstruction {r m : ℕ} (S : Finset ℕ) (hs : S.card = m+r)
     simp [hits,staircase]
 #print axioms obstruction
 end Overlap78
+
+end

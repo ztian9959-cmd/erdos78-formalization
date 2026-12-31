@@ -1,5 +1,10 @@
-import AG_RAMAdvice2
-import Mod2y80_CGLSupport
+module
+
+public import AG_RAMAdvice2
+public import Mod2y80_CGLSupport
+
+@[expose] public section
+
 /-! Identify the advice produced by progPointAdvice with the row input. -/
 namespace Erdos78CZ16
 
@@ -33,3 +38,5 @@ theorem row82 (a : ℕ) (ha : 46 ≤ a+8)
 #print axioms progPointAdvice_spec
 #print axioms row82
 end Erdos78CZ16
+
+end

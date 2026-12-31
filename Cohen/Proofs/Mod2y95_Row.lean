@@ -1,4 +1,9 @@
-import Mod2y94_Core
+module
+
+public import Mod2y94_Core
+
+@[expose] public section
+
 /-! Compute one explicit row bit from the two input blocks, including advice generation. -/
 namespace Erdos78CZ16
 
@@ -68,3 +73,5 @@ theorem row95_spec
 
 #print axioms row95_spec
 end Erdos78CZ16
+
+end

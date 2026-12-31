@@ -1,6 +1,11 @@
-import Mod2y43_RSTails
-import AG_GUVParams
-import Mathlib.NumberTheory.Bertrand
+module
+
+public import Mod2y43_RSTails
+public import AG_GUVParams
+public import Mathlib.NumberTheory.Bertrand
+
+@[expose] public section
+
 /-! Prime selection and integer sufficient conditions for tagged rectangles. -/
 namespace Erdos78CZ16
 
@@ -85,3 +90,5 @@ theorem scaled_rectangle44 {X Y : Type} [Fintype X] [Fintype Y]
   exact ⟨_,hcol⟩
 
 end Erdos78CZ16
+
+end

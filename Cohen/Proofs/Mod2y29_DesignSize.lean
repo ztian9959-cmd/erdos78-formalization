@@ -1,8 +1,13 @@
-import Mod2y28_ScaledPoint
+module
+
+public import Mod2y28_ScaledPoint
+
+@[expose] public section
+
 namespace Erdos78CZ16
 
 /-- The first admissible binary design field covers the required block. -/
-private theorem design_exists (L : ℕ) : ∃ i : ℕ, 2*L ≤ 2^(2*3^i) := by
+theorem design_exists (L : ℕ) : ∃ i : ℕ, 2*L ≤ 2^(2*3^i) := by
   refine ⟨L, le_trans (Nat.lt_two_pow_self (n := 2*L)).le ?_⟩
   exact Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left _
     (Nat.lt_two_pow_self.le.trans (Nat.pow_le_pow_left (by decide : 2 ≤ 3) L)))
@@ -109,3 +114,5 @@ theorem four_entropy (k : ℕ) (hk : 46 ≤ k) :
       (hg.trans (h6.trans (Nat.pow_le_pow_right hn' (by decide))))⟩
 
 end Erdos78CZ16
+
+end

@@ -1,6 +1,11 @@
-import Mod2y97_Config
-import Mod2y98_Capacity
-import Mod2y99_Fuel
+module
+
+public import Mod2y97_Config
+public import Mod2y98_Capacity
+public import Mod2y99_Fuel
+
+@[expose] public section
+
 /-! Packed input, shared scratch at Z, and a single polynomial clock for setup and row. -/
 namespace Erdos78CZ16
 open Polynomial
@@ -56,3 +61,5 @@ theorem run100_spec (R B i_idx : ℕ) (hR : 236 ≤ R)
 
 #print axioms run100_spec
 end Erdos78CZ16
+
+end

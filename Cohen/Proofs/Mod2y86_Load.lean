@@ -1,4 +1,9 @@
-import Mod2y85_View
+module
+
+public import Mod2y85_View
+
+@[expose] public section
+
 /-! Reload Trevisan parameters from persistent registers, preserving CGL control. -/
 namespace Erdos78CZ16
 
@@ -45,3 +50,5 @@ def call86 (base : ℕ) : RAMProg := .seq (load86 base args86) progTrevisanBitEx
 #print axioms load86_spec
 end Erdos78CZ16
 
+
+end

@@ -1,4 +1,9 @@
-import AG_RAMAdvice
+module
+
+public import AG_RAMAdvice
+
+@[expose] public section
+
 /-! Standalone support for CGL advice traversal. -/
 namespace Erdos78CZ16
 
@@ -279,3 +284,5 @@ theorem advice79 {X Y P D S T : Type}
 
 #print axioms advice79
 end Erdos78CZ16
+
+end

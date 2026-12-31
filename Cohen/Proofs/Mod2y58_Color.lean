@@ -1,4 +1,9 @@
-import Mod2y57_Row
+module
+
+public import Mod2y57_Row
+
+@[expose] public section
+
 /-! Link the single-row obligation to the actual explicit coloring. -/
 namespace Erdos78CZ16
 theorem color58 (N R B T F : ℕ) (hm : 68 ≤ scaleM N) (hR : 17 ≤ R)
@@ -33,3 +38,5 @@ theorem color58 (N R B T F : ℕ) (hm : 68 ≤ scaleM N) (hR : 17 ≤ R)
 
 #print axioms color58
 end Erdos78CZ16
+
+end

@@ -1,4 +1,9 @@
-import Mod2y21_TribesCost
+module
+
+public import Mod2y21_TribesCost
+
+@[expose] public section
+
 namespace Erdos78CZ16
 open Finset
 
@@ -46,3 +51,5 @@ theorem affine_costs (k w R q s : ℕ) (hR : R ≤ 2^(2*3^k))
     exact ⟨r, shrunk_cost (C r) G q w s ε hw (hd r) (hc r) (ht.trans hbad) hr he hb.2⟩
 
 end Erdos78CZ16
+
+end

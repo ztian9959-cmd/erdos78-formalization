@@ -1,5 +1,10 @@
-import Mod2y41_Tower
-import AG_GUVConcrete
+module
+
+public import Mod2y41_Tower
+public import AG_GUVConcrete
+
+@[expose] public section
+
 /-! Concrete binary tower and RS rectangle with arithmetic hypotheses. -/
 namespace Erdos78CZ16
 set_option maxHeartbeats 1400000 in
@@ -57,3 +62,5 @@ theorem binary_rectangle42 {X Y : Type} [Fintype X] [Fintype Y]
   exact ⟨_,hcol⟩
 
 end Erdos78CZ16
+
+end

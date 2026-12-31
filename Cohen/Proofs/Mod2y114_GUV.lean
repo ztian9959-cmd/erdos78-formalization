@@ -1,5 +1,10 @@
-import Mod2y112_SeedWidth
-import Mod2y66_Coordinates
+module
+
+public import Mod2y112_SeedWidth
+public import Mod2y66_Coordinates
+
+@[expose] public section
+
 /-! Connect the PV coordinate array, tower result and the low bits used by blocks110. -/
 namespace Erdos78CZ16
 open Polynomial
@@ -66,3 +71,5 @@ theorem low114 (k : ℕ) (hk : 210 ≤ k)
 #print axioms pv114
 #print axioms low114
 end Erdos78CZ16
+
+end

@@ -1,4 +1,9 @@
-import Mod2y89_Half
+module
+
+public import Mod2y89_Half
+
+@[expose] public section
+
 /-! A full CGL round preserves the memory prefix below the packed state. -/
 namespace Erdos78CZ16
 
@@ -36,3 +41,5 @@ theorem full90_spec (k : ℕ) (hk : 46 ≤ k) (b : Bool)
 
 #print axioms full90_spec
 end Erdos78CZ16
+
+end

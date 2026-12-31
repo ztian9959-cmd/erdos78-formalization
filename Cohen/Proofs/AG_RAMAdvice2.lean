@@ -1,4 +1,9 @@
-import AG_RAMAdvice
+module
+
+public import AG_RAMAdvice
+
+@[expose] public section
+
 
 /-!
 # AG_RAMAdvice2: Verified `evalRAMB` Implementation of `explicitAdviceCode (pointAdvice ...)`
@@ -1186,3 +1191,5 @@ theorem progPointAdvice_spec
 end PointAdviceRAM
 
 end Erdos78CZ16
+
+end

@@ -1,4 +1,9 @@
-import Mod2y114_GUV
+module
+
+public import Mod2y114_GUV
+
+@[expose] public section
+
 /-! Zero-copy memory views for `binTowerCardEquiv`, `explicitTowerInputEquiv`,
 and `seedStepEquiv` (connecting PV coordinates to level-by-level `TowerInput`
 and `Triple62` without copying data). -/
@@ -211,3 +216,5 @@ theorem seedStep118_triple62 (m : List Bool) (a k : ℕ) (v : Fin 18 → Fin (3 
 #print axioms coords114_towerMem118
 #print axioms seedStep118_triple62
 end Erdos78CZ16
+
+end

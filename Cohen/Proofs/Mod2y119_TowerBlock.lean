@@ -1,5 +1,10 @@
-import Mod2y118_Tower
-import AG_RAMBinField3
+module
+
+public import Mod2y118_Tower
+public import AG_RAMBinField3
+
+@[expose] public section
+
 /-! RAM implementation of a single GUV tower block extractor `towerBlockExt k₀ T j`.
 Composes `progHornerEval`, `progBinFieldMul`, `progMemXor`, and `progMemCopy`,
 writing the `3^(k₀ + j)` truncated output bits to `out_base` while preserving
@@ -383,3 +388,5 @@ theorem towerBlock119_spec (R B U c_base s_base out_base k₀ T j f : ℕ)
 
 #print axioms towerBlock119_spec
 end Erdos78CZ16
+
+end

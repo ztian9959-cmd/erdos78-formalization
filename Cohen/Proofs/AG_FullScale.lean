@@ -1,5 +1,10 @@
-import AG_FullRectangle
-import Mod2y36_Graph
+module
+
+public import AG_FullRectangle
+public import Mod2y36_Graph
+
+@[expose] public section
+
 
 /-!
 # AG_FullScale: Full-Scale `∀ᶠ N in atTop` Interpolation (`C = 140`)
@@ -235,3 +240,5 @@ theorem scale_ramsey_size {N : ℕ} (hm : 68 ≤ scaleM N) :
 end FullScaleInterpolation
 
 end Erdos78CZ16
+
+end

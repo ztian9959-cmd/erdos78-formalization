@@ -1,5 +1,10 @@
-import Mod2y40_ModSeed
-import AG_GUVTower
+module
+
+public import Mod2y40_ModSeed
+public import AG_GUVTower
+
+@[expose] public section
+
 /-! Connect a PV tower to binary tagged RS rectangles, with explicit numeric hypotheses. -/
 namespace Erdos78CZ16
 
@@ -82,3 +87,5 @@ theorem tower_rectangle41 {F : Type} [Field F] [Fintype F] [DecidableEq F]
   exact ⟨_,hcol⟩
 
 end Erdos78CZ16
+
+end

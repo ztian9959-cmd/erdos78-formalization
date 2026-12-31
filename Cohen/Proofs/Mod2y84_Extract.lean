@@ -1,5 +1,10 @@
-import Mod2y83_Start
-import AG_RAMTrevisan3
+module
+
+public import Mod2y83_Start
+public import AG_RAMTrevisan3
+
+@[expose] public section
+
 /-! One RAM calling convention for all four explicit row extractors. -/
 namespace Erdos78CZ16
 
@@ -96,3 +101,5 @@ theorem G84 (s : Fin (2^seedWidth (outerN k))) (y : Fin (2^((outerN k)^40))) :
 #print axioms G84
 end Erdos78CZ16
 
+
+end

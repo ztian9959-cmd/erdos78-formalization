@@ -1,4 +1,9 @@
-import AG_RAMParams
+module
+
+public import AG_RAMParams
+
+@[expose] public section
+
 
 /-!
 # AG_RAMBinField: `BinField k` Bit-Memory Arithmetic in `evalRAMB`
@@ -492,3 +497,5 @@ theorem progMemXor_spec (R B r_dst r_src r_cnt r_a r_b r_two r_one : ℕ)
 end MemSliceOps
 
 end Erdos78CZ16
+
+end

@@ -1,4 +1,9 @@
-import Mod2y115_Readout
+module
+
+public import Mod2y115_Readout
+
+@[expose] public section
+
 /-! Conditional composition: the preparation routine supplies only row data and scale registers. -/
 namespace Erdos78CZ16
 open Polynomial BitstringEncoding
@@ -77,3 +82,5 @@ theorem pipeline117 (R N u v : ℕ) (s : List ℕ) (m : List Bool)
 
 #print axioms pipeline117
 end Erdos78CZ16
+
+end

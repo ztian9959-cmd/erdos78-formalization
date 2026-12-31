@@ -2,8 +2,9 @@ Erdos Problem 78 — Formalization of the Cohen and Li Variants
 Lean 4 formalization maintained by ztian9959-cmd.
 
 Upstream problem statements are taken from google-deepmind/formal-conjectures
-(commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53, Apache License 2.0):
-  https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/78.lean
+(commit 384a0d0e79b08027ae992a3feda8fa75c794806a, Apache License 2.0):
+  https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/78.lean
 
 Reductions and proofs in Li/ include 4 upstream files from
 lefttosolve2/open-math-agents (Apache License 2.0) and 26 original files.
+The historical v4.33.1 / formal-conjectures@9097e2f archive is preserved on tag v1.0-fc9097e2f.

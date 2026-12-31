@@ -1,4 +1,9 @@
-import Mod2y30_InnerBits
+module
+
+public import Mod2y30_InnerBits
+
+@[expose] public section
+
 namespace Erdos78CZ16
 
 noncomputable def bitError (m g : ℕ) := 2*(m:ℝ)*(2:ℝ)^(-(g:ℝ))
@@ -81,3 +86,5 @@ theorem four_shared_extractors {X Y P D R : Type}
   exact ⟨W,Q,V,G,hW,hQ,hV,hG⟩
 
 end Erdos78CZ16
+
+end

@@ -1,5 +1,10 @@
-import Mod2y45_Choice
-import AG_GUVScale
+module
+
+public import Mod2y45_Choice
+public import AG_GUVScale
+
+@[expose] public section
+
 
 /-!
 # AG_FullRectangle: Unconditional Explicit Two-Source Rectangle Disperser (`k ≥ 210`)
@@ -339,3 +344,5 @@ theorem full_explicit_rectangle {X Y : Type} [Fintype X] [Fintype Y]
 end UnconditionalRectangle
 
 end Erdos78CZ16
+
+end

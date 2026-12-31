@@ -1,5 +1,10 @@
-import Mod2k_AdviceGen_And_CGL
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import Mod2k_AdviceGen_And_CGL
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+
+@[expose] public section
+
 
 /-!
 # Module 3e: Closed-Form Numeric Bounds for Depth-3 `rsPartClause` Resilience (`hlow` & `hhigh`)
@@ -215,7 +220,9 @@ theorem disjoint_tribes_shrunk_zero_ge (C : Fin B → Finset (Fin M)) (G : Finse
     have hprod_ge : (1 - (1 : ℝ) / (2 : ℝ) ^ (w - d)) ^ Touched.card ≤
         ∏ b ∈ Touched, (1 - (1 : ℝ) / (2 : ℝ) ^ (C' b).card) := by
       rw [← Finset.prod_const]
-      exact Finset.prod_le_prod (fun _ _ => by linarith) hterm
+      gcongr with b hb
+      · linarith
+      · exact hret b
     have hbern := bernoulli_one_sub_pow (by positivity) h1le_wd Touched.card
     have hq_cast : (Touched.card : ℝ) ≤ (q : ℝ) := by exact_mod_cast htouch_card
     have hlin : 1 - (q : ℝ) * ((1 : ℝ) / (2 : ℝ) ^ (w - d)) ≤
@@ -250,3 +257,5 @@ theorem disjoint_tribes_shrunk_zero_ge (C : Fin B → Finset (Fin M)) (G : Finse
 end DisjointTribesNumeric
 
 end Erdos78CZ16
+
+end

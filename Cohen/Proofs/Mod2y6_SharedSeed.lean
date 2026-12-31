@@ -1,4 +1,9 @@
-import Mod2y5_QBudget
+module
+
+public import Mod2y5_QBudget
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -29,7 +34,7 @@ theorem strong_pad {S X Y : Type} (D : Type)
   rw [← mul_assoc, div_mul_cancel₀ _ hp.ne', one_mul]
   exact (Fintype.sum_prod_type f).symm
 
-private def splitSeed (n d : ℕ) :
+def splitSeed (n d : ℕ) :
     (Fin (n+d) → ZMod 2) ≃ (Fin d → ZMod 2) × (Fin n → ZMod 2) :=
   ((finSumFinEquiv (m := n) (n := d)).symm.arrowCongr (Equiv.refl (ZMod 2))).trans
     ((Equiv.sumArrowEquivProdArrow _ _ _).trans (Equiv.prodComm _ _))
@@ -89,3 +94,5 @@ theorem entropy_drop_bits (K K' T L : ℝ) :
   constructor <;> intro h <;> linarith
 
 end Erdos78CZ16
+
+end

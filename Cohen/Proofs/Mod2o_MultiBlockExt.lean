@@ -1,4 +1,9 @@
-import Mod2n_GUV_FullExtractor
+module
+
+public import Mod2n_GUV_FullExtractor
+
+@[expose] public section
+
 
 /-!
 # Module 2o: Iterated `L`-Block Strong Seeded Extractor (Seed-Reuse Composition)
@@ -271,3 +276,5 @@ theorem seed_reuse_step_tvd
 end MultiBlockSeedReuse
 
 end Erdos78CZ16
+
+end

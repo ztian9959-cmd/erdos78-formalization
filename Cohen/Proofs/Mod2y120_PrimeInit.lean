@@ -1,4 +1,9 @@
-import Mod2y119_OuterInit
+module
+
+public import Mod2y119_OuterInit
+
+@[expose] public section
+
 /-! Produce the least prime above 2^P and initialize the table loop. -/
 namespace Erdos78CZ16
 
@@ -64,3 +69,5 @@ theorem primeInit120_spec {R N B : ℕ} (s : List ℕ) (i m : List Bool)
 
 #print axioms primeInit120_spec
 end Erdos78CZ16
+
+end

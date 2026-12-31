@@ -1,4 +1,9 @@
-import Mod2y25_Tagged
+module
+
+public import Mod2y25_Tagged
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -24,7 +29,7 @@ theorem tribe_width_mass (L : ℕ) (h : 16 ≤ L) :
   have he : 2*L-tribeWidth L = 2*Nat.clog 2 L + 2 := by unfold tribeWidth at *; omega
   have lo := Nat.le_pow_clog (by decide : 1 < 2) L
   have hi : 2^Nat.clog 2 L ≤ 2*L := by
-    have ht := Nat.pow_pred_clog_lt_self (by decide : 1 < 2) (show 1 < L by omega)
+    have ht := Nat.pow_pred_clog_lt_self 2 (show 1 < L by omega)
     calc
       _ ≤ 2^((Nat.clog 2 L).pred+1) := Nat.pow_le_pow_right (by decide) (by rw [Nat.pred_eq_sub_one]; omega)
       _ ≤ _ := by rw [pow_succ]; omega
@@ -164,3 +169,5 @@ theorem dynamic_budget (L : ℕ) (hl : 16 ≤ L)
   scale_tribes_budget L _ hl (tribe_cut_bounds L hl).2.1 (tribe_cut_bounds L hl).2.2.2 ε he
 
 end Erdos78CZ16
+
+end

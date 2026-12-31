@@ -1,4 +1,9 @@
-import Mod2y17_GoodBits
+module
+
+public import Mod2y17_GoodBits
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -46,3 +51,5 @@ theorem public_to_rows [Fintype Y] [DecidableEq Y]
     (fun j hj => hg _ (havoid j hj))
 
 end Erdos78CZ16
+
+end

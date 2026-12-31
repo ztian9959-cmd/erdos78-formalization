@@ -1,4 +1,9 @@
-import Mod2y66_Coordinates
+module
+
+public import Mod2y66_Coordinates
+
+@[expose] public section
+
 /-! A single PV coefficient update using two source pointers to the same field element. -/
 namespace Erdos78CZ16
 
@@ -73,3 +78,5 @@ theorem cell67_spec (R B dst src tmp k D : ℕ) (c : Fin D → BinField k) (j : 
 #print axioms fix67_spec
 #print axioms cell67_spec
 end Erdos78CZ16
+
+end

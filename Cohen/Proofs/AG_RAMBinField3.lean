@@ -1,4 +1,9 @@
-import AG_RAMBinField2
+module
+
+public import AG_RAMBinField2
+
+@[expose] public section
+
 
 /-!
 # AG_RAMBinField3: `BinField k` Horner Polynomial Evaluation & Binary Inner Product
@@ -693,3 +698,5 @@ end HornerEval
 
 end Erdos78CZ16
 
+
+end

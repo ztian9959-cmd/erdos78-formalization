@@ -1,5 +1,10 @@
-import AG_TM2Gadgets
-import Mod4a_RAM_Primitives
+module
+
+public import AG_TM2Gadgets
+public import Mod4a_RAM_Primitives
+
+@[expose] public section
+
 
 /-!
 # AG_RAMOpTM2: Verified Unary-Register `TM2` Compilation of All 10 `RAMProg` Opcodes
@@ -676,3 +681,5 @@ lemma stepModLoop {K Λ : Type*} [DecidableEq K] (M : Λ → BStmt K Λ)
 end OpCompilation
 
 end Erdos78CZ16
+
+end

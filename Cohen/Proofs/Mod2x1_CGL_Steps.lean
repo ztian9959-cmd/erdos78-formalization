@@ -1,4 +1,9 @@
-import Mod2w2_TrevisanNW
+module
+
+public import Mod2w2_TrevisanNW
+
+@[expose] public section
+
 
 /-!
 # Module 2x1: Interactive Extraction Steps for CGL16 Flip-Flop
@@ -709,3 +714,5 @@ theorem interactive_alice_ext_step_corr_bob
         linarith
 
 end Erdos78CZ16
+
+end

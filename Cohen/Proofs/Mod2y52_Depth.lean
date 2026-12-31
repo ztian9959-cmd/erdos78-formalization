@@ -1,4 +1,9 @@
-import Mod2y51_Scale
+module
+
+public import Mod2y51_Scale
+
+@[expose] public section
+
 /-! Concrete depth-three evaluator with linear register bounds. -/
 namespace Erdos78CZ16
 open scoped Classical
@@ -47,3 +52,5 @@ theorem depth52 (N R B f : ℕ) (hm : 68 ≤ scaleM N) (hR : 17 ≤ R)
 
 #print axioms depth52
 end Erdos78CZ16
+
+end

@@ -1,5 +1,10 @@
-import Mod2y134_GUVRun
-import Mod2y129_Bridge
+module
+
+public import Mod2y134_GUVRun
+public import Mod2y129_Bridge
+
+@[expose] public section
+
 /-! Compute all `GUVRegs134` registers (`r52..r70`, `r21=2`, `r28=0`) and the
 `readout115` scale constants (`r73..r81`) from `saved129` (`r237..r242`) and
 `outer117` (`r1, r2, r15`) with `r3 = 1`.
@@ -1537,3 +1542,5 @@ theorem guvParams135_spec (R B N u : ℕ) (hm : 68 ≤ scaleM N)
 
 #print axioms guvParams135_spec
 end Erdos78CZ16
+
+end

@@ -1,5 +1,10 @@
-import Mod2y131_TowerEval
-import Mod2y74_Next
+module
+
+public import Mod2y131_TowerEval
+public import Mod2y74_Next
+
+@[expose] public section
+
 /-! Collect all `M` PV coordinates into a contiguous memory array `[dst, dst + M * (2 * 3^k))`,
 combining `advance73` (j = 0), `next74` (j = 1 .. M - 1), and `progMemCopy`.
 Connects directly to `coords114_towerMem118` and `tower114_eval131`. -/
@@ -333,3 +338,5 @@ theorem pvCollect114_spec (R B L U X0 dst k f : ℕ)
 #print axioms pvCollect132_spec
 #print axioms pvCollect114_spec
 end Erdos78CZ16
+
+end

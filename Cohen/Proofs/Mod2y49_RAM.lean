@@ -1,5 +1,10 @@
-import AG_ExplicitColor
-import AG_RAMToTM2
+module
+
+public import AG_ExplicitColor
+public import AG_RAMToTM2
+
+@[expose] public section
+
 /-! Use the actual bounded machine output, with a separate graph-domain specification. -/
 namespace Erdos78CZ16
 open Filter Real ComplexityTheory Computability
@@ -64,3 +69,5 @@ theorem cohen49
 #print axioms explicitAdj_instances
 #print axioms cohen49
 end Erdos78CZ16
+
+end

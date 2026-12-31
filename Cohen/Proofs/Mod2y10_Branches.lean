@@ -1,4 +1,9 @@
-import Mod2y9_Reserve
+module
+
+public import Mod2y9_Reserve
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -144,3 +149,5 @@ theorem iter_rect_bound {X Y : Type} [Fintype X] [Fintype Y]
   exact good h hp hb ρ σ hρ hσ eq
 
 end Erdos78CZ16
+
+end

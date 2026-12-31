@@ -1,5 +1,10 @@
-import Mod2y53_Digits
-import Mod2y50_Fuel
+module
+
+public import Mod2y53_Digits
+public import Mod2y50_Fuel
+
+@[expose] public section
+
 /-! Descending table fill under bounded RAM semantics with auto-extending memory. -/
 namespace Erdos78CZ16
 
@@ -57,3 +62,5 @@ theorem fill54 (R B c b o M T : ℕ) (p : RAMProg) (i : List Bool)
 #print axioms fill54
 end Erdos78CZ16
 
+
+end

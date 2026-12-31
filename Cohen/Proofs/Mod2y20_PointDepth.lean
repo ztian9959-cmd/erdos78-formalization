@@ -1,4 +1,9 @@
-import Mod2y19_Depth3
+module
+
+public import Mod2y19_Depth3
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -68,3 +73,5 @@ theorem point_depth3 {U F : Type} [Fintype U] [DecidableEq U]
     hk hr hx hy hq hW hQ hV hG K L τ prec hτ hC hμ hν hdx hdy hp hinit hstep e hpoint).trans herr
 
 end Erdos78CZ16
+
+end

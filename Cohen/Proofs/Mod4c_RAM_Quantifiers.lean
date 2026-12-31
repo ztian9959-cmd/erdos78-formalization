@@ -1,4 +1,9 @@
-import Mod4b_RAM_Horner
+module
+
+public import Mod4b_RAM_Horner
+
+@[expose] public section
+
 
 /-!
 # Module 4c: Verified `InRAM` Boolean Quantifier Combinators (`ForAll` & `Exists`)
@@ -313,3 +318,5 @@ theorem progExists_spec (R r_cnt r_res r_bit r_one : ℕ) (body : RAMProg)
 end RAMQuantifiers
 
 end Erdos78CZ16
+
+end

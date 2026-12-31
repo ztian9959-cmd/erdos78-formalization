@@ -1,4 +1,9 @@
-import Mod2y1_BinFieldIrred
+module
+
+public import Mod2y1_BinFieldIrred
+
+@[expose] public section
+
 
 /-!
 # Module 2y2: Explicit Binary-Field Designs (Trevisan NW Design & Affine-Plane Depth-3 Partition)
@@ -490,3 +495,5 @@ theorem affinePart_exists_good_slope (k_p w_cl R : ℕ) (hR : R ≤ 2 ^ (2 * 3 ^
 end AffinePlaneDepth3Partition
 
 end Erdos78CZ16
+
+end

@@ -1,4 +1,9 @@
-import Mod2y119_TowerBlock
+module
+
+public import Mod2y119_TowerBlock
+
+@[expose] public section
+
 /-! RAM implementation of one 18-block GUV tower level:
 runs 3 groups of 6 `towerBlock119` calls, writing directly into the `Triple62`
 layout at `s_out` (`[s_out, s_out + 18*h)`) and advancing `r30` by `18 * W_blk`. -/
@@ -542,3 +547,5 @@ theorem towerLevel130_spec (R B U lvl_base s_in s_out k₀ T j f : ℕ)
 
 #print axioms towerLevel130_spec
 end Erdos78CZ16
+
+end

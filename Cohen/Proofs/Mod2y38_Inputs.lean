@@ -1,4 +1,9 @@
-import Mod2y37_Tau
+module
+
+public import Mod2y37_Tau
+
+@[expose] public section
+
 namespace Erdos78CZ16
 
 theorem uniform_prefix38 {Y P : Type} [Fintype Y] [Fintype P] [Nonempty Y]
@@ -168,3 +173,5 @@ theorem inner_rows38 {X Y : Type} [Fintype X] [Fintype Y]
     (by unfold β; positivity) (fun j hj => hg _ (havoid j hj))
 
 end Erdos78CZ16
+
+end

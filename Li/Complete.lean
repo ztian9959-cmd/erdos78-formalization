@@ -1,21 +1,25 @@
-import Leaf01
-import Leaf02
-import Leaf03
-import Leaf04
-import Leaf05
-import Leaf06
-import Leaf07
-import Leaf08
-import Leaf09
-import Leaf10
-import Leaf11
-import Leaf12
-import Leaf13
-import Leaf14
-import Leaf15
-import Leaf16
-import Leaf17
-import Leaf18
+module
+
+public import LiLeaves.Leaf01
+public import LiLeaves.Leaf02
+public import LiLeaves.Leaf03
+public import LiLeaves.Leaf04
+public import LiLeaves.Leaf05
+public import LiLeaves.Leaf06
+public import LiLeaves.Leaf07
+public import LiLeaves.Leaf08
+public import LiLeaves.Leaf09
+public import LiLeaves.Leaf10
+public import LiLeaves.Leaf11
+public import LiLeaves.Leaf12
+public import LiLeaves.Leaf13
+public import LiLeaves.Leaf14
+public import LiLeaves.Leaf15
+public import LiLeaves.Leaf16
+public import LiLeaves.Leaf17
+public import LiLeaves.Leaf18
+
+@[expose] public section
 
 namespace Audit78
 theorem strongProof : type_of% @Erdos78.erdos_78.variants.li_strongly_explicit :=
@@ -25,3 +29,5 @@ theorem ordinaryProof : type_of% @Erdos78.erdos_78.variants.li :=
 #print axioms strongProof
 #print axioms ordinaryProof
 end Audit78
+
+end

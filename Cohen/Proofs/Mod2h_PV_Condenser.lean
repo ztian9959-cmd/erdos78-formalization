@@ -1,6 +1,11 @@
-import Mod3d_Depth3Resilient
-import Mathlib.RingTheory.Polynomial.Quotient
-import Mathlib.RingTheory.Ideal.Quotient.Operations
+module
+
+public import Mod3d_Depth3Resilient
+public import Mathlib.RingTheory.Polynomial.Quotient
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+
+@[expose] public section
+
 
 /-!
 # Module 2h: GUV Parvaresh–Vardy Lossless Condenser (Self-Contained Algebraic Proof)
@@ -394,3 +399,5 @@ theorem pv_list_size_bound {n₀ D m h t_hit : ℕ}
 end ParvareshVardyCondenser
 
 end Erdos78CZ16
+
+end

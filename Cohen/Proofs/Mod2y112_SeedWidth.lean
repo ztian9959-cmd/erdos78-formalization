@@ -1,5 +1,10 @@
-import Mod2y110_Blocks
-import Mod2y64_PV
+module
+
+public import Mod2y110_Blocks
+public import Mod2y64_PV
+
+@[expose] public section
+
 /-! Low seed bits of `rowSeed40` and the actual outer-extractor seed memory layout. -/
 namespace Erdos78CZ16
 
@@ -57,3 +62,5 @@ theorem guvSeed62 (k : ℕ) (m : List Bool) (a : ℕ) (r : Fin (size57 k))
 #print axioms guvSeedBlock112
 #print axioms guvSeed62
 end Erdos78CZ16
+
+end

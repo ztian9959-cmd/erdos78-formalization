@@ -1,4 +1,9 @@
-import Mod2y12_Advice
+module
+
+public import Mod2y12_Advice
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -246,3 +251,5 @@ theorem advice_history_card (U F : Type) [Fintype U] [Fintype F] (t : ℕ) :
     Fintype.card_option, mul_pow]
 
 end Erdos78CZ16
+
+end

@@ -1,7 +1,12 @@
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.RingTheory.Polynomial.Quotient
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.RingTheory.Polynomial.Quotient
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
+
 
 /-!
 # Module 2j: Explicit Irreducible Polynomials `T^(2*3^k) + T^(3^k) + 1` over `ZMod p`
@@ -167,7 +172,7 @@ lemma two_mul_three_pow_dvd_of_dvd_pow_sub_one (p : ℕ) (hp : p % 9 = 2 ∨ p %
   have hfactor : ∀ n : ℕ, 0 < n → ∃ v r : ℕ, r % 3 ≠ 0 ∧ n = 3 ^ v * r := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro hn
       by_cases h3 : n % 3 = 0
       · have hlt : n / 3 < n := Nat.div_lt_self hn (by norm_num)
@@ -453,3 +458,5 @@ theorem explicitIrredPoly_irreducible (p k : ℕ) [Fact p.Prime] (hp : p % 9 = 2
 end ExplicitIrreducible
 
 end Erdos78CZ16
+
+end

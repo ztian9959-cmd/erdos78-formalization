@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
+
 /-! Overlapping ordered sets in a balanced binary matrix. -/
 namespace Overlap78
 open Finset
@@ -117,3 +122,5 @@ theorem third {r e : ℕ} (hr : 25 ≤ r) (he : 72*e ≤ r*r) :
 #print axioms mass
 #print axioms stable
 end Overlap78
+
+end

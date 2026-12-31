@@ -1,4 +1,9 @@
-import Mod2y32_Condenser
+module
+
+public import Mod2y32_Condenser
+
+@[expose] public section
+
 namespace Erdos78CZ16
 
 theorem inner_volume (n : ℕ) (hn : 2^33 ≤ n) : n^32 ≤ 2^(n/32) := by
@@ -47,3 +52,5 @@ theorem shared_init (P : Type) [Fintype P] [Nonempty P] (n r : ℕ)
       (by simp) (show (0:ℝ)+↑(n/32:ℕ)+p+3 ≤ ↑(n/10:ℕ) by linarith)
 
 end Erdos78CZ16
+
+end

@@ -1,4 +1,9 @@
-import Mod2y128_Frontend
+module
+
+public import Mod2y128_Frontend
+
+@[expose] public section
+
 /-! Transport row evaluation across equal-length encodings and preserve a persistent register bank. -/
 namespace Erdos78CZ16
 open BitstringEncoding Polynomial
@@ -320,3 +325,5 @@ theorem cohen129 {R : ℕ} {prep : RAMProg} {P : Polynomial ℕ}
 #print axioms core129
 #print axioms cohen129
 end Erdos78CZ16
+
+end

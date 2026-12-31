@@ -1,4 +1,9 @@
-import Mod2y26_Width
+module
+
+public import Mod2y26_Width
+
+@[expose] public section
+
 namespace Erdos78CZ16
 
 def outerDx (k : ℕ) := 3^((k-7)/3)
@@ -109,3 +114,5 @@ theorem outer_density (n : ℕ) (ε : ℝ) (he : ε ≤ 1/(2:ℝ)^(n/32768)) :
     (pow_le_pow_right₀ (by norm_num) (by omega)))
 
 end Erdos78CZ16
+
+end

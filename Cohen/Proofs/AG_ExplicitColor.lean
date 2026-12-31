@@ -1,6 +1,11 @@
-import AG_FullRectangle
-import AG_FullScale
-import AG_ExplicitEquiv
+module
+
+public import AG_FullRectangle
+public import AG_FullScale
+public import AG_ExplicitEquiv
+
+@[expose] public section
+
 
 /-!
 # AG_ExplicitColor: 100% Explicit Coloring `explicitColor` & Adjacency `explicitAdj`
@@ -81,7 +86,7 @@ lemma explicitTrevisanBitExt_strong (k i w m K g : ℕ)
     (by exact_mod_cast he) hreal
   exact strong_relabel _ _ _ hbase
 
-private lemma seedWidth_le_pow32 (k : ℕ) (hk : 46 ≤ k) :
+lemma seedWidth_le_pow32 (k : ℕ) (hk : 46 ≤ k) :
     seedWidth (outerN k) ≤ (outerN k) ^ 32 := by
   have hn : 2 ^ 33 ≤ outerN k := inner_large k hk
   have hp : 0 < outerN k := by omega
@@ -478,6 +483,27 @@ section ExplicitColorAndAdj
 
 /-- Explicit two-source rectangle disperser `explicitColorOf i hi` for every scale `k = i + 8 ≥ 210`
 (zero `Fintype.equivOfCardEq`, zero `Classical.choose` over colorings). -/
+lemma explicitColorOf_hW (P l p w n : ℕ) (hn : 0 < n)
+    (hw : w ≤ 2 ^ Nat.clog 2 P) (hp : p < 2 ^ (P + 2))
+    (hr : Nat.clog 2 (n + 1) + (P + 3) * (32 * 2 ^ l + 1) ≤ n / 65536) :
+    Nat.clog 2 (w * p) ≤ n ^ 40 := by
+  have h1 : (P + 3) * (32 * 2 ^ l + 1) ≤ n / 65536 := le_trans (Nat.le_add_left _ _) hr
+  have h2_le : 2 ≤ 32 * 2 ^ l + 1 := by
+    have hpow : 1 ≤ 2 ^ l := Nat.one_le_two_pow
+    omega
+  have h2n : (P + 3) * 2 ≤ n := (Nat.mul_le_mul_left (P + 3) h2_le).trans (h1.trans (Nat.div_le_self n 65536))
+  have h3 : n ≤ n ^ 40 :=
+    (pow_one n).symm.le.trans (Nat.pow_le_pow_right hn (by norm_num))
+  have hclog : Nat.clog 2 P ≤ P :=
+    (Nat.clog_le_iff_le_pow (by norm_num : 1 < 2)).mpr Nat.lt_two_pow_self.le
+  have hfit : Nat.clog 2 P + P + 2 ≤ n ^ 40 := by
+    clear hr h1 h2_le
+    omega
+  apply (Nat.clog_le_iff_le_pow (by norm_num : 1 < 2)).mpr
+  refine (Nat.mul_le_mul hw hp.le).trans ?_
+  rw [← pow_add]
+  exact Nat.pow_le_pow_right (by norm_num) hfit
+
 noncomputable def explicitColorOf (i : ℕ) (hi : 210 ≤ i + 8) :
     Fin (2 ^ (wideField (i + 8) * 2 ^ (outerDx (i + 8)))) →
     Fin (2 ^ guvInputBits (fullNMin (i + 8)) ((outerN (i + 8)) ^ 40) (fullE (i + 8))) → Bool :=
@@ -501,20 +527,8 @@ noncomputable def explicitColorOf (i : ℕ) (hi : 210 ≤ i + 8) :
     omega
   have hp_lt : p < 2 ^ (P + 2) := by rw [pow_add]; omega
   have ha_le : w ≤ 2 ^ Nat.clog 2 P := (Nat.sub_le P l).trans (Nat.le_pow_clog (by decide) P)
-  have hW : Nat.clog 2 (w * p) ≤ n ^ 40 := by
-    have hr : Nat.clog 2 (n + 1) + (P + 3) * (32 * 2 ^ l + 1) ≤ n / 65536 := hok.2.2.2.2.2.2
-    have h1 : (P + 3) * (32 * 2 ^ l + 1) ≤ n / 65536 := by omega
-    have h2 : P + 3 ≤ n / 65536 := (Nat.le_mul_of_pos_right _ (by omega)).trans h1
-    have h3 : n ≤ n ^ 40 :=
-      (pow_one n).symm.le.trans (Nat.pow_le_pow_right (by unfold n outerN; positivity) (by decide))
-    have hfit : Nat.clog 2 P + P + 2 ≤ n ^ 40 := by
-      have hclog : Nat.clog 2 P ≤ P :=
-        (Nat.clog_le_iff_le_pow (by decide : 1 < 2)).mpr Nat.lt_two_pow_self.le
-      omega
-    apply (Nat.clog_le_iff_le_pow (by decide : 1 < 2)).mpr
-    refine (Nat.mul_le_mul ha_le hp_lt.le).trans ?_
-    rw [← pow_add]
-    exact Nat.pow_le_pow_right (by decide) hfit
+  have hW : Nat.clog 2 (w * p) ≤ n ^ 40 :=
+    explicitColorOf_hW P l p w n (by unfold n outerN; positivity) ha_le hp_lt hok.2.2.2.2.2.2
   let L := n ^ 40 - Nat.clog 2 (w * p)
   let S := 2 ^ guvSeedBits N_min (n ^ 40) e
   haveI : NeZero S := ⟨by positivity⟩
@@ -722,3 +736,5 @@ theorem explicitAdj_instances :
 end ExplicitColorAndAdj
 
 end Erdos78CZ16
+
+end

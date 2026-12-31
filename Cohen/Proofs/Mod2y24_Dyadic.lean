@@ -1,5 +1,10 @@
-import Mod2y23_PointAffine
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Mod2y23_PointAffine
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
+
 namespace Erdos78CZ16
 
 theorem dyadic_tail (B w s : ℕ) (hm : (B:ℝ)*(1/2^w) ≤ (s:ℝ)/8) :
@@ -81,3 +86,5 @@ theorem dyadic_budget (R B q w s L : ℕ) (ε : ℝ)
     linarith
 
 end Erdos78CZ16
+
+end

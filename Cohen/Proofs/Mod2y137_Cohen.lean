@@ -1,5 +1,10 @@
-import Mod2y135_GUVParams
-import Mod2y136_FinishPrep
+module
+
+public import Mod2y135_GUVParams
+public import Mod2y136_FinishPrep
+
+@[expose] public section
+
 /-! The two definitions and the Cohen statement below are taken from FormalConjectures/ErdosProblems/78.lean. -/
 open Erdos78CZ16
 open Filter Real ComplexityTheory
@@ -20,3 +25,5 @@ theorem erdos_78.variants.cohen :
 
 #print axioms erdos_78.variants.cohen
 end Erdos78
+
+end

@@ -1,4 +1,9 @@
-import Mod2y11_Refresh
+module
+
+public import Mod2y11_Refresh
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -115,3 +120,5 @@ theorem point_sqrt_budget {A B e : ℝ} (he : 0 ≤ e)
   linarith
 
 end Erdos78CZ16
+
+end

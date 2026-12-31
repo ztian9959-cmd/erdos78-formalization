@@ -1,4 +1,9 @@
-import Mod2y63_SeedRAM
+module
+
+public import Mod2y63_SeedRAM
+
+@[expose] public section
+
 /-! Fixed-width modular squaring for the Parvaresh–Vardy coordinates. -/
 namespace Erdos78CZ16
 open Polynomial
@@ -51,3 +56,5 @@ theorem eval64 (k r d m : ℕ) (f : (BinField k)[X]) (x : BinField k) (j : Fin m
 #print axioms eval64
 end Erdos78CZ16
 
+
+end

@@ -1,4 +1,9 @@
-import AG_CondenserBounds
+module
+
+public import AG_CondenserBounds
+
+@[expose] public section
+
 
 /-!
 # AG_GeneralSamplerExistence: Probabilistic-Method Existence of Sparse-Bad-Set Samplers
@@ -273,7 +278,7 @@ theorem general_sparse_sampler_exists {M bad b_Y K_card : ℕ}
     calc ∏ y : Z, ((Fam y).card : ℝ)
         ≤ ∏ y : Z, (((Fintype.card Payload : ℝ) ^ M) *
             (if y ∈ S then ((b_Y : ℝ) / (Fintype.card Payload : ℝ)) ^ (bad + 1) else 1)) :=
-          Finset.prod_le_prod (fun _ _ => Nat.cast_nonneg _) (fun y _ => hpt y)
+          by gcongr with y _; exact hpt y
       _ = (((Fintype.card Payload : ℝ) ^ M) ^ Fintype.card Z) *
             ∏ y : Z, (if y ∈ S then ((b_Y : ℝ) / (Fintype.card Payload : ℝ)) ^ (bad + 1) else 1) := by
           rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
@@ -352,3 +357,5 @@ theorem general_sparse_sampler_exists {M bad b_Y K_card : ℕ}
 end GeneralSamplerExistence
 
 end Erdos78CZ16
+
+end

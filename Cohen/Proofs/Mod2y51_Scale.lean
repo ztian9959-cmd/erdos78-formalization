@@ -1,5 +1,10 @@
-import AG_ExplicitColor
-import AG_RAMBridge
+module
+
+public import AG_ExplicitColor
+public import AG_RAMBridge
+
+@[expose] public section
+
 /-! Bound the concrete code enumeration by the unary graph input size. -/
 namespace Erdos78CZ16
 
@@ -94,3 +99,5 @@ theorem resources51 (N w : ℕ) (hm : 68 ≤ scaleM N)
 end Erdos78CZ16
 
 
+
+end

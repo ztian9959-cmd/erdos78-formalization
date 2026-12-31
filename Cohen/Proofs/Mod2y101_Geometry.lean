@@ -1,4 +1,9 @@
-import Mod2y100_Run
+module
+
+public import Mod2y100_Run
+
+@[expose] public section
+
 /-! Linear workspace beyond an arbitrary base address for one packed row. -/
 namespace Erdos78CZ16
 
@@ -30,3 +35,5 @@ theorem geometry101 (k L X : ℕ) (hk : 46 ≤ k)
 
 #print axioms geometry101
 end Erdos78CZ16
+
+end

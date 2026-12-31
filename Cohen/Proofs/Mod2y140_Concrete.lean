@@ -1,5 +1,10 @@
-import Mod2y137_Cohen
-import Mod2y139_FuelBound
+module
+
+public import Mod2y137_Cohen
+public import Mod2y139_FuelBound
+
+@[expose] public section
+
 /-! Concrete witnesses for the Cohen variant and the bounded RAM clock. -/
 namespace Erdos78CZ16
 open Filter ComplexityTheory BitstringEncoding Polynomial Erdos78
@@ -32,3 +37,5 @@ theorem concreteFuel140 (a : List Bool × ℕ × ℕ) :
 #print axioms concrete140
 #print axioms concreteFuel140
 end Erdos78CZ16
+
+end

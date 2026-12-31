@@ -1,5 +1,10 @@
-import Mathlib.Computability.TuringMachine.Computable
-import FormalConjecturesForMathlib.Computability.Complexity
+module
+
+public import Mathlib.Computability.TuringMachine.Computable
+public import FormalConjecturesForMathlib.Computability.Complexity
+
+@[expose] public section
+
 
 /-!
 # AG_TM2Gadgets: Verified Polynomial-Time `TM2` Stack-Arithmetic Gadgets
@@ -344,3 +349,5 @@ lemma stmtZipFwd_steps (M : Λ → BStmt K Λ) (k_idx kL kR : K)
 end StackGadgets
 
 end Erdos78CZ16
+
+end

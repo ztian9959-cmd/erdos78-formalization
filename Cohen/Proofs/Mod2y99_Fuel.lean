@@ -1,4 +1,9 @@
-import Mod2y95_Row
+module
+
+public import Mod2y95_Row
+
+@[expose] public section
+
 /-! A uniform row budget in any length covering both input blocks. -/
 namespace Erdos78CZ16
 open Polynomial
@@ -84,3 +89,5 @@ theorem rowInput99 (a N x y : ℕ) (hk : 46 ≤ a+8)
 #print axioms rowFuel99
 #print axioms rowInput99
 end Erdos78CZ16
+
+end

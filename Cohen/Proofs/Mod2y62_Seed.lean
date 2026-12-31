@@ -1,4 +1,9 @@
-import Mod2y61_Layout
+module
+
+public import Mod2y61_Layout
+
+@[expose] public section
+
 /-! Field offsets of the GUV seed and the final tower output. -/
 namespace Erdos78CZ16
 
@@ -48,3 +53,5 @@ theorem output62 (m : List Bool) (a b T W : ℕ) (s : BinFieldSeed (b+T+1))
 #print axioms seed62
 #print axioms output62
 end Erdos78CZ16
+
+end

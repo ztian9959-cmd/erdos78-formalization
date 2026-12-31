@@ -1,5 +1,10 @@
-import Mod2y82_RowAdvice
-import Mod2y50_Fuel
+module
+
+public import Mod2y82_RowAdvice
+public import Mod2y50_Fuel
+
+@[expose] public section
+
 /-! Prepare the advice table and initialize the ascending CGL traversal. -/
 namespace Erdos78CZ16
 
@@ -72,3 +77,5 @@ theorem start83_spec
 #print axioms start83_spec
 end Erdos78CZ16
 
+
+end

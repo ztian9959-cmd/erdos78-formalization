@@ -1,4 +1,9 @@
-import Mod2y39_Rectangle
+module
+
+public import Mod2y39_Rectangle
+
+@[expose] public section
+
 /-! Reindex a strong extractor by reducing a uniform row modulo the seed count. -/
 namespace Erdos78CZ16
 
@@ -155,3 +160,5 @@ theorem flat_rectangle40 {X Y Z : Type} [Fintype X] [Fintype Y] [Fintype Z]
 
 
 end Erdos78CZ16
+
+end

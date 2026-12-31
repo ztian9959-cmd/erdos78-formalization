@@ -1,4 +1,9 @@
-import Mod2f_ShortSeedExt
+module
+
+public import Mod2f_ShortSeedExt
+
+@[expose] public section
+
 
 /-!
 # Module 4a: Structured Imperative RAM (`InM`) Primitives & Verified Polynomial-Fuel Programs
@@ -283,9 +288,11 @@ theorem ramPW_bounded_loop (R q c : ℕ) (gb : RAMSem) (i : List Bool)
   refine ⟨k_fin, r_fin, m_fin, ?_, hinv0⟩
   unfold ramPW
   dsimp only
-  rw [heq]
+  erw [heq]
   rfl
 
 end RAMSemantics
 
 end Erdos78CZ16
+
+end

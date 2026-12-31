@@ -1,4 +1,9 @@
-import AG_GeneralSamplerExistence
+module
+
+public import AG_GeneralSamplerExistence
+
+@[expose] public section
+
 
 /-!
 # AG_RSPartBridge: End-to-End Numeric Disperser & Seed-Budget Closure for `rsPart` (Route II)
@@ -393,3 +398,5 @@ theorem rsPart_guv_seed_budget_ok (C_guv d logp log_next log_w : ℕ)
 end RSPartNumeric
 
 end Erdos78CZ16
+
+end

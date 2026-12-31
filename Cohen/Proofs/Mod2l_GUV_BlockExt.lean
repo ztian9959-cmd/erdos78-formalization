@@ -1,4 +1,9 @@
-import Mod3e_Depth3Numeric
+module
+
+public import Mod3e_Depth3Numeric
+
+@[expose] public section
+
 
 /-!
 # Module 2l: GUV Block-Source Conversion & Strong Seeded Extractor Composition
@@ -493,3 +498,5 @@ theorem block_source_strongExt_comp
 end BlockSourceComposition
 
 end Erdos78CZ16
+
+end

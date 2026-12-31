@@ -1,4 +1,9 @@
-import Mod2y120_PrimeInit
+module
+
+public import Mod2y120_PrimeInit
+
+@[expose] public section
+
 /-! Compute the row count before the destructive prime search. -/
 namespace Erdos78CZ16
 
@@ -91,3 +96,5 @@ theorem countInit121_spec {R N B : ℕ} (s : List ℕ) (i m : List Bool)
 
 #print axioms countInit121_spec
 end Erdos78CZ16
+
+end

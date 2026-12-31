@@ -1,5 +1,10 @@
-import Mod2y132_PVCollect
-import AG_RAMInput
+module
+
+public import Mod2y132_PVCollect
+public import AG_RAMInput
+
+@[expose] public section
+
 /-! Unified memory and fuel upper bounds for the full GUV extractor RAM pipeline
 under `68 ≤ scaleM N`: every GUV buffer size, total GUV working memory, and total
 GUV fuel (`bits59` + `seedwrite116` + `pvCollect132` + `towerEval131` + copy) is `< N`. -/
@@ -362,3 +367,5 @@ theorem guvBounds133 (N : ℕ) (hm : 68 ≤ scaleM N) :
 
 #print axioms guvBounds133
 end Erdos78CZ16
+
+end

@@ -1,4 +1,9 @@
-import AG_RAMToTM2
+module
+
+public import AG_RAMToTM2
+
+@[expose] public section
+
 /-! Padding execution budgets without changing registers or memory. -/
 namespace Erdos78CZ16
 
@@ -99,3 +104,5 @@ theorem seqBudget50 {R B f g F k j : ℕ} {p q : RAMProg} {i m t u : List Bool} 
 end Erdos78CZ16
 
 
+
+end

@@ -1,4 +1,9 @@
-import Mod2y44_Scale
+module
+
+public import Mod2y44_Scale
+
+@[expose] public section
+
 /-! Choose all auxiliary RS parameters from the seed budget and degree. -/
 namespace Erdos78CZ16
 
@@ -57,3 +62,5 @@ theorem choice_rectangle45 {X Y : Type} [Fintype X] [Fintype Y]
     omega
 
 end Erdos78CZ16
+
+end

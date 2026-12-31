@@ -1,5 +1,10 @@
-import Mod2y31_SharedSpaces
-import AG_SmallBadSamplers
+module
+
+public import Mod2y31_SharedSpaces
+public import AG_SmallBadSamplers
+
+@[expose] public section
+
 
 namespace Erdos78CZ16
 
@@ -88,3 +93,5 @@ theorem condenser_point_affine {U F : Type} [Fintype U] [DecidableEq U]
     (condenser_rows (2*3^i) _ _ Δ _ (by rw [hiL]; exact hgap) hycard S hS samp hsinj hcond)
 
 end Erdos78CZ16
+
+end

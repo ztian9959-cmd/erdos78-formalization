@@ -1,4 +1,9 @@
-import Mod2y69_Round
+module
+
+public import Mod2y69_Round
+
+@[expose] public section
+
 /-! Swap the coefficient array pointers and reload the loop count without copying memory. -/
 namespace Erdos78CZ16
 
@@ -37,3 +42,5 @@ theorem swap70_spec (R B : ℕ) (i m : List Bool) (s : List ℕ) (hR : 40 ≤ R)
 
 #print axioms swap70_spec
 end Erdos78CZ16
+
+end

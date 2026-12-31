@@ -1,4 +1,9 @@
-import Mod3b_ExplicitDesign
+module
+
+public import Mod3b_ExplicitDesign
+
+@[expose] public section
+
 
 /-!
 # Module 3c: Closed-Form Uniform & Bonferroni Tail Bounds + 2nd-Moment Bad-Hit Bound for `rsClause`
@@ -184,3 +189,5 @@ theorem uniform_tribes_sandwich {M B : ℕ}
 end ClosedFormTribesBounds
 
 end Erdos78CZ16
+
+end

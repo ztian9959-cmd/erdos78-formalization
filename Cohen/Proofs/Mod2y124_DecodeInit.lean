@@ -1,4 +1,9 @@
-import Mod2y123_ScaleInit
+module
+
+public import Mod2y123_ScaleInit
+
+@[expose] public section
+
 /-! Decode the first field from the actual initial state, retaining the next cursor. -/
 namespace Erdos78CZ16
 open BitstringEncoding Polynomial
@@ -101,3 +106,5 @@ theorem boot124_spec (R : ℕ) (xs : List Bool) (u v : ℕ) (hr : 15 ≤ R)
 #print axioms decodeInit124_spec
 #print axioms boot124_spec
 end Erdos78CZ16
+
+end

@@ -1,4 +1,9 @@
-import Mod2y29_DesignSize
+module
+
+public import Mod2y29_DesignSize
+
+@[expose] public section
+
 namespace Erdos78CZ16
 
 theorem source_fits (k : ℕ) (hk : 46 ≤ k) : (outerN k)^40 ≤ 2^(outerDx k) := by
@@ -95,3 +100,5 @@ theorem four_native_extractors (k : ℕ) (hk : 46 ≤ k) :
     bits_ext_of_size k _ _ _ _ _ le_rfl le_rfl hd hs h3⟩
 
 end Erdos78CZ16
+
+end

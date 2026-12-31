@@ -1,4 +1,9 @@
-import AG_RAMRow
+module
+
+public import AG_RAMRow
+
+@[expose] public section
+
 
 /-!
 # AG_RAMTrevisan: Verified `evalRAMB` Implementation of `explicitTrevisanBitExt`
@@ -94,3 +99,5 @@ lemma designIndex_eq_clog (L : ℕ) :
 end BitLayoutLemmas
 
 end Erdos78CZ16
+
+end

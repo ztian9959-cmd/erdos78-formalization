@@ -1,4 +1,9 @@
-import Mod2y111_Join
+module
+
+public import Mod2y111_Join
+
+@[expose] public section
+
 /-! Syntactic preservation of outer loop registers, and the prefix below the row. -/
 namespace Erdos78CZ16
 open Polynomial BitstringEncoding
@@ -306,3 +311,5 @@ theorem control113 {R B f g : ℕ} {i m u : List Bool} {s t : List ℕ}
 #print axioms control113
 #print axioms prefix111
 end Erdos78CZ16
+
+end

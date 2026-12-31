@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 78 — Explicit Ramsey Graph Variants (Cohen 2015 & Li 2023)"
+  description: >-
+    Machine-checked Lean 4.36.0 formalizations of three solved explicit Ramsey
+    graph variants of Erdős Problem 78 from google-deepmind/formal-conjectures
+    (FormalConjectures/ErdosProblems/78.lean): Cohen (2015) achieving
+    2^((log log n)^C) explicit Ramsey graphs, and Li (2023) achieving both
+    weakly explicit and strongly explicit (log n)^C Ramsey graphs. All three
+    theorems are verified against the exact upstream statements with only the
+    three standard Lean axioms (propext, Classical.choice, Quot.sound). The
+    main open conjecture Erdos78.erdos_78 (c log n) remains open.
+  authors:
+    - "ztian9959-cmd"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "ztian9959-cmd <239271991+ztian9959-cmd@users.noreply.github.com>"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "cs.CC"
+  msc2020:
+    - "05D10"
+    - "05C55"
+    - "68Q15"
+
+sources:
+  - title: "Two-Source Dispersers for Polylogarithmic Entropy and Improved Ramsey Graphs"
+    authors:
+      - "Gil Cohen"
+    id: "https://arxiv.org/abs/1506.04428"
+    type: "article"
+    location: "STOC 2016 / arXiv:1506.04428"
+    relationship: "formalizes"
+    note: "Formalizes the explicit 2^((log log n)^C) Ramsey graph construction (Erdos78.erdos_78.variants.cohen)."
+    author_endorsement: "not-contacted"
+
+  - title: "Two Source Extractors for Asymptotically Optimal Entropy, and (Many) More"
+    authors:
+      - "Xin Li"
+    id: "https://arxiv.org/abs/2303.06802"
+    type: "article"
+    location: "FOCS 2023 / arXiv:2303.06802"
+    relationship: "formalizes"
+    note: "Formalizes both the weakly explicit and strongly explicit (log n)^C Ramsey graph constructions (Erdos78.erdos_78.variants.li and Erdos78.erdos_78.variants.li_strongly_explicit)."
+    author_endorsement: "not-contacted"
+
+  - title: "Erdős Problem 78 (Formal Conjectures)"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Thomas Bloom"
+        role: "editor"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/78.lean"
+    type: "formalization"
+    location: "FormalConjectures/ErdosProblems/78.lean (lines 128, 139, 161)"
+    relationship: "background"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes the three solved polylogarithmic / super-polylogarithmic
+    explicit Ramsey graph variants in FormalConjectures/ErdosProblems/78.lean
+    (cohen, li, li_strongly_explicit). Does not resolve the open main
+    conjecture Erdos78.erdos_78 (c log n).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "LLM-assisted Lean 4 theorem proving"
+      framework: "open-math-agents / Lean 4"
+      tool_setup: "AI-assisted Lean 4 proof engineering with independent kernel verification via lake comparator (Lean kernel, nanoda_bin, con-ron)."
+      cost:
+        wall_time: "multi-day collaborative campaign"
+        spend_usd: "not tracked"
+        hardware: "cloud CPU VM (4 vCPU, 15 GiB RAM)"
+      prompting_notes: "Structured decomposition into modular extractor/condenser/RAM/TM2 libraries and OMA reduction trees."
+  spend_usd: "not tracked"
+  notes: "Human-directed proof architecture, statement auditing, and end-to-end kernel verification combined with AI-assisted Lean 4 proof synthesis."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "ztian9959-cmd"
+  notes: >-
+    All three target statements in Challenge.lean are definitionally identical
+    to FormalConjectures/ErdosProblems/78.lean (commit
+    384a0d0e79b08027ae992a3feda8fa75c794806a) and were audited using
+    lake comparator with Lean's kernel, nanoda_bin, and con-ron.
+
+alignment:
+  namespace: "Erdos78Formalization"
+  statements:
+    - source: "Cohen (2015) / FormalConjectures Erdos78.erdos_78.variants.cohen"
+      lean: "Erdos78Formalization.cohen"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved via Audit78.cohenProof (Cohen/VerifyUpstream.lean)."
+    - source: "Li (2023) / FormalConjectures Erdos78.erdos_78.variants.li"
+      lean: "Erdos78Formalization.li"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved via Audit78.ordinaryProof (Li/Complete.lean)."
+    - source: "Li (2023) / FormalConjectures Erdos78.erdos_78.variants.li_strongly_explicit"
+      lean: "Erdos78Formalization.li_strongly_explicit"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved via Audit78.strongProof (Li/Complete.lean)."
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, google-deepmind/formal-conjectures, and
+  lefttosolve2/open-math-agents (including 4 upstream Apache-2.0 Li reduction
+  and leaf files).

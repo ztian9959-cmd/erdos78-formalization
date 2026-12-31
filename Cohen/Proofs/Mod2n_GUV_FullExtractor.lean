@@ -1,4 +1,9 @@
-import Mod2m_ConcreteFlipFlop
+module
+
+public import Mod2m_ConcreteFlipFlop
+
+@[expose] public section
+
 
 /-!
 # Module 2n: PV List-Size Bound → `FinDist` Lossless Condenser TVD Theorem (GUV Lemma 2.5)
@@ -298,3 +303,5 @@ theorem pv_lossless_condenser_tvd {n₀ D m h t_hit : ℕ}
 end PVLosslessCondenser
 
 end Erdos78CZ16
+
+end

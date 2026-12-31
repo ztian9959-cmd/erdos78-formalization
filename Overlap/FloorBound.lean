@@ -1,5 +1,10 @@
-import Greedy
-import Robust
+module
+
+public import Greedy
+public import Robust
+
+@[expose] public section
+
 /-! A necessary side length, independent of computability. -/
 namespace Overlap78
 open Finset Filter
@@ -61,3 +66,5 @@ theorem necessary {D : ℕ} {f : Oracle} (h : Flat f D) : 2 ≤ D := by
 #print axioms floorBound
 #print axioms necessary
 end Overlap78
+
+end
