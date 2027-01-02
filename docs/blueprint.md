@@ -29,11 +29,28 @@ For nonempty sets this guarantees at least one pair of each color. The quantitat
 
 **4. Change the input encoding.** [Leaf18](../Li/LiLeaves/Leaf18.lean) computes the length of a Boolean list in polynomial time. For a list of $n$ copies of true this recovers $n$ exactly. [Reduction R4](../Li/OMAReductions/R_Erdos78_erdos_78_variants_li_R4.lean) therefore keeps the same graph and exponent. [Complete](../Li/Complete.lean) shows the strong proof passed directly to R4.
 
-## Cohen · two ways to read the endpoint
+## Cohen · from RAM preparation through `cohen49` to the Ramsey graph
 
-For the upstream result, [VerifyUpstream](../Cohen/VerifyUpstream.lean) asks Lean to infer the target type from the upstream declaration. [guvParams135_spec](../Cohen/Proofs/Mod2y135_GUVParams.lean) supplies a parameter program. [clock136](../Cohen/Proofs/Mod2y136_FinishPrep.lean) turns its execution bound into a polynomial in the encoded input length. With 242 registers, the hypotheses of cohen136 hold. That theorem applies [cohen129](../Cohen/Proofs/Mod2y129_Bridge.lean) to the prepared program and returns an existential exponent.
+```mermaid
+flowchart TD
+  P["Mod2y135 · guvParams135_spec"] --> F["Mod2y136 · clock136 / cohen136"]
+  F --> B["Mod2y129 · cohen129"]
+  B --> R["Mod2y128 · cohen128"]
+  R --> C["Mod2y49 · cohen49 (C = 140)"]
+  C --> TM["AG_RAMToTM2 · ramProg_to_isPolyTime"]
+  C --> D["AG_ExplicitColor · explicitAdj_instances"]
+  D --> G["Mod2y36_Graph · rectangle_to_graph"]
+```
 
-For numerical witnesses, [concrete140](../Cohen/Proofs/Mod2y140_Concrete.lean) bounds the forbidden size by the ceiling of $2^{(\log\log n)^{140}}$. In the same file, concreteFuel140 bounds the RAM clock by $252688(L+1)^6$ for encoded input length $L$. The exponent 140 concerns the graph. The exponent 6 concerns the running time of that RAM program. This separate path uses [local statement definitions](../Cohen/Proofs/Mod2y137_Cohen.lean).
+**1. Prepare the bounded RAM program.** For the exported upstream theorem, [VerifyUpstream](../Cohen/VerifyUpstream.lean) asks Lean to infer the target type from `Erdos78.erdos_78.variants.cohen` and applies `cohen136`. [guvParams135_spec](../Cohen/Proofs/Mod2y135_GUVParams.lean) supplies the GUV parameter-initialization RAM program, and [clock136](../Cohen/Proofs/Mod2y136_FinishPrep.lean) converts its execution bound into a polynomial in the encoded input length. With 242 registers, `cohen136` invokes [cohen129](../Cohen/Proofs/Mod2y129_Bridge.lean) and [cohen128](../Cohen/Proofs/Mod2y128_Frontend.lean), reducing both obligations (total bounded RAM execution and ordered-pair agreement with `explicitAdjCore`) to [cohen49](../Cohen/Proofs/Mod2y49_RAM.lean).
+
+**2. Polynomial-time adjacency via bounded RAM-to-TM2 simulation.** Inside [Mod2y49_RAM](../Cohen/Proofs/Mod2y49_RAM.lean), `cohen49` sets the adjacency query to `adj := out49 R prog pF pB`, which executes `evalRAMB` with polynomial fuel `pF.eval L` and polynomial register bound `pB.eval L` (in the encoded input length `L`) and outputs `decide (rs.getD 0 0 ≠ 0)`. From totality and the register bound, [ramProg_to_isPolyTime](../Cohen/Proofs/AG_RAMToTM2.lean) simulates the bounded RAM execution on a polynomial-time `TM2` Turing machine, establishing `IsPolyTime adj`.
+
+**3. Identifying the RAM graph with the disperser graph.** Combining [explicitAdj_instances](../Cohen/Proofs/AG_ExplicitColor.lean) with the frontend correctness hypothesis, for all sufficiently large $N$ and distinct $x, y \in \mathrm{Fin}\,N$, `out49` evaluates to `explicitAdjCore N x.val y.val` when $x < y$ and `false` otherwise. Because `explicitAdjCore` is symmetric on $\mathrm{Fin}\,N$ and `SimpleGraph.fromRel` symmetrizes the adjacency relation for $x \neq y$, `cohen49` proves by graph extensionality (`ext x y`) that `SimpleGraph.fromRel (adj ...)` is equal to `SimpleGraph.fromRel (explicitAdj ...)`, the graph defined by the two-source disperser construction.
+
+**4. Excluding cliques and independent sets via ordered rectangles.** [rectangle_to_graph](../Cohen/Proofs/Mod2y36_Graph.lean) takes any candidate vertex subset $s \subseteq \mathrm{Fin}\,N$ of size $m$ and splits it via `ordered_rectangle` into two subsets $A, B \subseteq s$ of sizes $a, b$ ($a + b \le m$) such that $x < y$ for every $x \in A$ and $y \in B$. Applying the two-source disperser property to the embedded images of $A$ and $B$ guarantees that for each color $c \in \{\mathrm{false}, \mathrm{true}\}$ there exist $x \in A, y \in B$ with $x < y$ and edge color $c$. A `false` pair rules out an $m$-clique (`G.CliqueFree m`); a `true` pair rules out an $m$-independent set (`Gᶜ.CliqueFree m`).
+
+**5. Exponent witness `140` and optional concrete bounds.** The exported route through `cohen49` already supplies **`140`** as the witness for the existential exponent `∃ C > 0` (`refine ⟨140, by norm_num, ...⟩`). Separately, the optional concrete module [Mod2y140_Concrete](../Cohen/Proofs/Mod2y140_Concrete.lean) (built on [exponent140](../Cohen/Proofs/Mod2y138_Exponent140.lean), [Mod2y139_FuelBound](../Cohen/Proofs/Mod2y139_FuelBound.lean), and the [local statement definitions](../Cohen/Proofs/Mod2y137_Cohen.lean)) exposes that exponent explicitly in `concrete140`, bounding the forbidden homogeneous size by $\lceil 2^{(\log\log n)^{140}}\rceil$, and proves in `concreteFuel140` the numerical RAM clock bound $252688(L+1)^6$ for encoded input length $L$. Here `140` is the Ramsey graph exponent and `6` is the RAM clock polynomial degree.
 
 ## Optional extension · why overlap helps
 

@@ -24,9 +24,11 @@ python3 scripts/check-lean-sources.py
 lake exe cache get
 lake build Challenge Solution
 
-# 3. Full Palomar multi-kernel Comparator check (Lean kernel + nanoda_bin + con-ron)
+# 3. Local multi-kernel Comparator check (toolchain Lean kernel + nanoda_bin + con-ron)
 ./scripts/verify-comparator.sh
 ```
+
+Note: `./scripts/verify-comparator.sh` runs a sandboxed local multi-kernel check (requiring Linux, `bubblewrap` (`bwrap`), and permission to create unprivileged user namespaces) using the `con-ron` binary bundled in `lean-toolchain`. Palomar's registry verification workflow uses a separately pinned `con-ron` release rather than the toolchain-bundled binary.
 
 To inspect axioms directly in a separate Lean file (import `Solution` separately from `Challenge` since both declare the same names):
 

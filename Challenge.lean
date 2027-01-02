@@ -10,9 +10,12 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 /-!
 # Erdős Problem 78 — Explicit Ramsey Graph Variants (Cohen 2015 & Li 2023)
 
-Self-contained Mathlib-only statement surface aligned definitionally with
+Self-contained Mathlib-only statement surface corresponding to
 `google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/78.lean`,
-commit `384a0d0e79b08027ae992a3feda8fa75c794806a`):
+commit `384a0d0e79b08027ae992a3feda8fa75c794806a`). Comparator checks this local
+`Challenge` against `Solution.lean`, which connects the upstream proofs to these
+local statements by rewriting with Lean-proved encoding equalities
+(`encodeUnaryTriple_eq`, `encodeNatTriple_eq`):
 1. `Erdos78Formalization.cohen` — Cohen (2015) explicit $2^{(\log \log n)^C}$ Ramsey graphs;
 2. `Erdos78Formalization.li` — Li (2023) weakly explicit $(\log n)^C$ Ramsey graphs;
 3. `Erdos78Formalization.li_strongly_explicit` — Li (2023) strongly explicit $(\log n)^C$ Ramsey graphs.

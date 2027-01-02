@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Judge Solution against Challenge the way Palomar does: with the `lake
-# comparator` that ships in this project's own toolchain, replaying the proof
-# through Lean's kernel and the toolchain's bundled independent kernels
-# (NanoDa and con-ron). Nothing is built from a pin; everything that judges
-# comes from `lean-toolchain`, which Palomar requires to be v4.35.0-rc2 or
-# later.
+# Local multi-kernel Comparator check: runs `lake comparator` from this
+# project's `lean-toolchain` (v4.35.0-rc2 or later), replaying the proof
+# through Lean's kernel and the toolchain's bundled NanoDa and con-ron
+# binaries. Note: Palomar's registry verification run uses a separately pinned
+# `con-ron` release rather than the toolchain-bundled `con-ron` binary.
 repository_root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$repository_root"
 
@@ -28,8 +27,9 @@ for tool in lake leanexport leanchecker nanoda_bin con-ron; do
 done
 
 # Palomar ignores `enable_nanoda` and rejects `external_kernels` in a submitted
-# comparator.json: it registers the toolchain's bundled kernels itself. This
-# generated copy does the same, so the local check judges as the registry does.
+# comparator.json. This temporary config registers the toolchain's bundled
+# `nanoda_bin` and `con-ron` for local multi-kernel verification (distinct from
+# the registry workflow, which selects its own separately pinned `con-ron`).
 config=$(mktemp "${TMPDIR:-/tmp}/palomar-comparator.XXXXXX")
 trap 'rm -f "$config"' EXIT
 python3 - comparator.json "$config" "$prefix" <<'PY'

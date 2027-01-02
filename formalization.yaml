@@ -9,8 +9,9 @@ project:
     (FormalConjectures/ErdosProblems/78.lean): Cohen (2015) achieving
     2^((log log n)^C) explicit Ramsey graphs, and Li (2023) achieving both
     weakly explicit and strongly explicit (log n)^C Ramsey graphs. All three
-    theorems are verified against the exact upstream statements with only the
-    three standard Lean axioms (propext, Classical.choice, Quot.sound). The
+    theorems are connected to the pinned upstream statements via Lean-checked
+    encoding equalities in Solution.lean with only the three standard Lean
+    axioms (propext, Classical.choice, Quot.sound). The
     main open conjecture Erdos78.erdos_78 (c log n) remains open.
   authors:
     - name: "Tian Zhang (ztian9959-cmd)"
@@ -62,7 +63,13 @@ sources:
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/78.lean"
+    relationship: "builds-on"
+    note: "Supplies the pinned upstream Lean 4 target statements for Erdos78.erdos_78.variants.cohen, Erdos78.erdos_78.variants.li, and Erdos78.erdos_78.variants.li_strongly_explicit."
+  - id: "https://github.com/lefttosolve2/open-math-agents"
+    relationship: "adapts"
+    note: "Contributed to the Li (2023) proof development via four upstream Apache-2.0 reduction/leaf modules adapted in Li/ (documented in NOTICE) and the OMA reduction-tree workflow."
 
 status:
   scope: >-
@@ -97,10 +104,13 @@ review:
   reviewers:
     - "Tian Zhang (ztian9959-cmd)"
   notes: >-
-    All three target statements in Challenge.lean are definitionally identical
-    to FormalConjectures/ErdosProblems/78.lean (commit
-    384a0d0e79b08027ae992a3feda8fa75c794806a) and were audited using
-    lake comparator with Lean's kernel, nanoda_bin, and con-ron.
+    Comparator checks the local Mathlib-only Challenge.lean against
+    Solution.lean. Solution.lean connects the upstream proofs of
+    FormalConjectures/ErdosProblems/78.lean (commit
+    384a0d0e79b08027ae992a3feda8fa75c794806a) to the local statements by
+    rewriting with Lean-proved encoding equalities (encodeUnaryTriple_eq and
+    encodeNatTriple_eq). Locally audited with lake comparator using the
+    toolchain's Lean kernel, nanoda_bin, and con-ron.
 
 alignment:
   namespace: "Erdos78Formalization"
